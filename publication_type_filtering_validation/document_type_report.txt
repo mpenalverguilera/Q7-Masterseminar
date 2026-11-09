@@ -1,0 +1,213 @@
+DOCUMENT TYPE FILTER CHECK - population_11_10_26
+Population: population_11_10_26.csv  rows=1091
+Original export: C:\Users\mpena\OneDrive\00-Learning\00-University\Q7\01-Masterseminar\Q7-Masterseminar\data_preprocessing\data\raw\extraction-26-11-25
+Non-filtered exports: C:\Users\mpena\OneDrive\00-Learning\00-University\Q7\01-Masterseminar\Q7-Masterseminar\publication_type_filtering_validation\non_filtered_search
+
+SOURCE ATTRIBUTION (population row -> original export, DOI key then normalised title)
+  population rows 1091 = iee.csv 696 + scopus.csv 98 + acm.bib 297 (= 1091); unique records 1073
+  sources (unique records): {'ieee': 678, 'acm': 287, 'scopus': 86, 'ieee+scopus': 10, 'ieee+acm': 10, 'scopus+acm': 2}
+  matched by (all rows): {'doi': 1003, 'title': 88}
+  null-DOI population rows: 24, of which attributed: 24
+  unique population records found in each export: ieee=698, scopus=98, acm=299
+  (can exceed the export size: IEEE/ACM co-published papers carry two DOIs)
+  per-source tables below count the original exports: ieee=696, scopus=98, acm=297
+  unattributed population rows: 0
+
+==========================================================================================
+IEEE  (field: Document Identifier)
+
+  type                                         population (iee.csv)  missing, added<orig  missing, added>=orig  missing, year<=2024
+  -------------------------------------------  --------------------  -------------------  --------------------  -------------------
+  IEEE Conferences                                              505                    0                   194                    2
+  IEEE Journals                                                 183                    1                     7                    1
+  River eBook Chapters                                            0                    0                    14                   14
+  IEEE Magazines                                                  0                    9                     0                    3
+  IET Conferences                                                 3                    0                     3                    0
+  ZUP Journals                                                    0                    0                     2                    2
+  VDE Conferences                                                 3                    0                     0                    0
+  Packt Publishing eBooks                                         0                    0                     2                    1
+  Wiley-IEEE Press eBook Chapters                                 0                    0                     1                    1
+  World Scientific eBooks                                         0                    0                     1                    1
+  TUP Journals                                                    1                    0                     0                    0
+  FRPS Journals                                                   1                    0                     0                    0
+  Wiley Data and Cybersecurity eBook Chapters                     0                    0                     1                    0
+  TOTAL                                                         696                   10                   225                   25
+  check: iee.csv own counts {'IEEE Conferences': 505, 'IEEE Journals': 183, 'TUP Journals': 1, 'IET Conferences': 3, 'VDE Conferences': 3, 'FRPS Journals': 1}
+  population IEEE rows not found in non-filtered export: 0
+  type changed since original export: 0
+  ADMITTED (present in original export): ['FRPS Journals', 'IEEE Conferences', 'IEEE Journals', 'IET Conferences', 'TUP Journals', 'VDE Conferences']
+  NOT ADMITTED (only among missing records, added to Xplore before the original search): ['IEEE Magazines']
+  missing years: {'2020': 1, '2021': 1, '2022': 2, '2023': 17, '2024': 4, '2025': 210}
+
+==========================================================================================
+SCOPUS  (field: Document Type; original scopus.csv has no type -> joined to non-filtered)
+  join: {'eid': 98}
+
+  type               population  missing 2020-2025  missing, year<=2024
+  -----------------  ----------  -----------------  -------------------
+  Conference paper           61                 32                    0
+  Article                    37                  3                    0
+  Review                      0                  8                    2
+  Conference review           0                  6                    1
+  Book chapter                0                  3                    2
+  TOTAL                      98                 52                    5
+  publication stage of population records: {'Final': 97, 'Article in press': 1}
+  publication stage of missing records: {'Final': 52}
+  ADMITTED (present in original export): ['Article', 'Conference paper']
+  NOT ADMITTED (only among missing records, years <= 2024): ['Book chapter', 'Conference review', 'Review']
+  Review / Conference review in population (0):
+  Review / Conference review in non-filtered but NOT in original export (14):
+    - [Review] (2025) 10.1109/ACCESS.2025.3630344  Cognitive Architectures in Autonomous Robotics: A Systematic Review of Behavior 
+    - [Conference review] (2025)   41st International Conference on Logic Programming, ICLP 2025
+    - [Conference review] (2025)   23rd International Conference of the Italian Association for Artificial Intellig
+    - [Review] (2025) 10.61931/2224-9028.1620  Neuro-Symbolic AI: A Future of Tomorrow
+    - [Conference review] (2022)   AIC 2022 - Proceedings of the 8th International Workshop on Artificial Intellige
+    - [Conference review] (2025)   EU Projects Symposium Workshops, held under the umbrella of the 20th Internation
+    - [Review] (2025) 10.3390/robotics14090127  Decision-Making for Path Planning of Mobile Robots Under Uncertainty: A Review o
+    - [Review] (2025) 10.1016/j.iswa.2025.200541  A review of neuro-symbolic AI integrating reasoning and learning for advanced co
+    - [Review] (2025) 10.1080/13875868.2024.2310824  Spatial representation and reasoning in an architecture for embodied agents
+    - [Review] (2024) 10.1007/s00521-024-09960-z  Neuro-symbolic artificial intelligence: a survey
+    - [Conference review] (2025)   Proceedings - 2025 IEEE 37th International Conference on Tools with Artificial I
+    - [Review] (2024) 10.1007/s10681-024-03383-6  Molecular breeding as the foundation for inducing resistance to biotic stresses 
+    - [Conference review] (2025)   EU Projects Symposium Workshops, held under the umbrella of the 20th Internation
+    - [Review] (2025) 10.1109/ACCESS.2025.3598909  Neuro-Symbolic AI for Advanced Signal and Image Processing: A Review of Recent T
+
+==========================================================================================
+ACM  (BibTeX has no content type; proxies: entry type, journal, numpages, note)
+By BibTeX entry type
+  type           population (acm.bib)  missing 2020-2025  missing, year<=2024
+  -------------  --------------------  -----------------  -------------------
+  inproceedings                   238                138                   82
+  article                          55                 10                    5
+  inbook                            4                  0                    0
+  proceedings                       0                  1                    1
+  TOTAL                           297                149                   88
+  ADMITTED (present in original export): ['article', 'inbook', 'inproceedings']
+  NOT ADMITTED (only among missing records, years <= 2024): ['proceedings']
+By derived kind
+  type                             population (acm.bib)  missing 2020-2025  missing, year<=2024
+  -------------------------------  --------------------  -----------------  -------------------
+  proceedings paper >4 pages                        223                 65                   31
+  proceedings paper <=4 pages                        15                 73                   51
+  journal article                                    47                  6                    3
+  journal article (Just Accepted)                     8                  0                    0
+  journal: ACM Computing Surveys                      0                  4                    2
+  book chapter                                        4                  0                    0
+  proceedings volume                                  0                  1                    1
+  TOTAL                                             297                149                   88
+  ADMITTED (present in original export): ['book chapter', 'journal article', 'journal article (Just Accepted)', 'proceedings paper <=4 pages', 'proceedings paper >4 pages']
+  NOT ADMITTED (only among missing records, years <= 2024): ['journal: ACM Computing Surveys', 'proceedings volume']
+By venue signal
+  type                                population (acm.bib)  missing 2020-2025  missing, year<=2024
+  ----------------------------------  --------------------  -----------------  -------------------
+  other proceedings                                    185                 97                   46
+  (not proceedings)                                     59                 11                    6
+  AAMAS main proceedings                                42                 16                   14
+  Companion volume (LBR/poster/demo)                    11                 19                   18
+  Extended Abstracts volume                              0                  6                    4
+  TOTAL                                                297                149                   88
+  survey-like titles in population ACM records (5):
+    - [journal article] ACM Trans. Softw. Eng. Methodol. | LLM-Based Multi-Agent Systems for Software Engineering: Literature Rev
+    - [proceedings paper >4 pages] Proceedings of the 2nd Guangdong-Hong Ko | A Survey of Multi-AI Agent Collaboration: Theories, Technologies and A
+    - [proceedings paper >4 pages] Proceedings of the 2024 3rd Internationa | A Survey of Theory Foundation and Key Technology in Large Models
+    - [journal article] ACM Trans. Inf. Syst. | Large Language Models for Information Retrieval: A Survey
+    - [proceedings paper <=4 pages] Proceedings of the Australasian Computer | A Short Survey of Pre-trained Language Models for Conversational AI-A 
+  survey-like / CSUR records in non-filtered ACM, years 2020-2025, NOT in original (5):
+    - [journal: ACM Computing Surveys] (2023) ACM Comput. Surv. | Explainable Goal-driven Agents and Robots - A Comprehensive Review
+    - [journal: ACM Computing Surveys] (2025) ACM Comput. Surv. | Igniting Language Intelligence: The Hitchhiker’s Guide from Chain-of-T
+    - [journal: ACM Computing Surveys] (2025) ACM Comput. Surv. | Deep Learning for Human Parsing: A Survey
+    - [proceedings paper >4 pages] (2025) Proceedings of the 31st ACM SIGKDD Confe | A Survey of WebAgents: Towards Next-Generation AI Agents for Web Autom
+    - [journal: ACM Computing Surveys] (2024) ACM Comput. Surv. | LiDAR-Based Place Recognition For Autonomous Driving: A Survey
+  non-filtered ACM 2020-2025 records: 443, in original export: 294, missing: 149
+  missing years: {'2020': 7, '2021': 11, '2022': 15, '2023': 27, '2024': 28, '2025': 61}
+  missing records, years <= 2024 (venue signal | venue | pages | title):
+    - (2023) other proceedi | Proceedings of the 11th International Confere | 3p | A Structured Prompting based on Belief-Desire-Intention Mode
+    - (2023) other proceedi | Proceedings of the 20th ACM Conference on Emb | 6p | Increasing the Intelligence of Low-Power Sensors with Autono
+    - (2023) AAMAS main pro | Proceedings of the 2023 International Confere | 3p | Updating Action Descriptions and Plans for Cognitive Agents
+    - (2024) other proceedi | Proceedings of the 24th ACM International Con | 3p | A Cognitive Conversational Agent for Training Child Helpline
+    - (2022) AAMAS main pro | Proceedings of the 21st International Confere | 3p | Safety Shields, an Automated Failure Handling Mechanism for 
+    - (2024) other proceedi | Proceedings of the Thirty-Fourth Internationa | 13p | On the prospects of incorporating large language models (LLM
+    - (2023) AAMAS main pro | Proceedings of the 2023 International Confere | 3p | Intention Progression with Maintenance Goals
+    - (2020) AAMAS main pro | Proceedings of the 19th International Confere | 3p | Encapsulating Reactive Behaviour in Goal-Based Plans for Pro
+    - (2020) other proceedi | Proceedings of the 35th Annual ACM Symposium  | 3p | Agents in dynamic contexts, a system for learning plans
+    - (2024) AAMAS main pro | Proceedings of the 23rd International Confere | 3p | Embracing Relational Reasoning in Multi-Agent Actor-Critic
+    - (2024) other proceedi | Proceedings of the 47th International ACM SIG | 1p | GOLF: Goal-Oriented Long-term liFe tasks supported by human-
+    - (2022) other proceedi | Proceedings of the 12th Hellenic Conference o | 1p | Hybrid AI Systems Grounded on Qualitative Spatio-Temporal Re
+    - (2022) (not proceedin | J. Artif. Int. Res. | 81p | Motion Planning Under Uncertainty with Complex Agents and En
+    - (2022) AAMAS main pro | Proceedings of the 21st International Confere | 3p | Using Multi-objective Optimization to Generate Timely Respon
+    - (2024) Companion volu | Proceedings of the Genetic and Evolutionary C | 4p | Quality Diversity for Robot Learning: Limitations and Future
+    - (2023) Companion volu | Companion Proceedings of the 2023 ACM/IEEE In | 5p | Buzzo or Eureka -- Robot that Makes Remote Participants Feel
+    - (2024) other proceedi | Proceedings of the 24th ACM International Con | 4p | Designing Conversational Agents to Empower Active Aging
+    - (2023) (not proceedin | ACM Comput. Surv. | 41p | Explainable Goal-driven Agents and Robots - A Comprehensive 
+    - (2024) other proceedi | Proceedings of the 23rd Annual ACM Interactio | 4p | ExTra CTI: Explainable and Transparent Child-Technology Inte
+    - (2024) other proceedi | Proceedings of the 47th International ACM SIG | 6p | USimAgent: Large Language Models for Simulating Search Users
+    - (2023) Companion volu | Companion Proceedings of the 2023 ACM/IEEE In | 5p | The Influence of a Robot Recommender System on Impulse Buyin
+    - (2023) Companion volu | Companion Proceedings of the 2023 ACM/IEEE In | 3p | Perspectives on Moral Agency in Human-Robot Interaction
+    - (2023) Companion volu | Companion Proceedings of the 2023 ACM/IEEE In | 5p | Rube-Goldberg Machines, Transparent Technology, and the Mora
+    - (2024) Extended Abstr | Extended Abstracts of the CHI Conference on H | 11p | A Qualitative Study of Human Theorizing about Robot Bodily B
+    - (2024) Companion volu | Companion Proceedings of the 2024 ACM/IEEE In | 5p | Predicting Human Teammate's Workload
+    - (2024) other proceedi | Proceedings of the 16th Conference on Creativ | 8p | CoCo Matrix: Taxonomy of Cognitive Contributions in Co-writi
+    - (2022) other proceedi | Proceedings of the 5th Workshop on Human Fact | 2p | On applying integrative design-oriented cognitive science to
+    - (2023) other proceedi | Proceedings of the Thirty-Third International | 9p | Understanding natural language in context
+    - (2022) other proceedi | Proceedings of the 2022 AAAI/ACM Conference o | 1p | Hijacking Epistemic Agency: How Emerging Technologies Threat
+    - (2023) Companion volu | Companion Proceedings of the 2023 ACM/IEEE In | 3p | Enabling Human-like Language-Capable Robots Through Working 
+    - (2024) other proceedi | Proceedings of the 23rd Koli Calling Internat | 12p | Appropriateness of a New Programmable Robotics Kit – Prelimi
+    - (2021) Companion volu | Companion of the 2021 ACM/IEEE International  | 3p | Toward Hybrid Relational-Normative Models of Robot Cognition
+    - (2024) other proceedi | Proceedings of the Thirty-Fourth Internationa | 9p | Taming discretised PDDL+ through multiple discretisations
+    - (2024) Extended Abstr | Extended Abstracts of the CHI Conference on H | 8p | Designing Conversational Agents to Support Student Teacher L
+    - (2024) Companion volu | Companion Proceedings of the 2024 ACM/IEEE In | 5p | Towards a Path Planning and Communication Framework for Seam
+    - (2023) other proceedi | Proceedings of the 32nd ACM International Con | 2p | Type Theory as a Unifying Paradigm for Modern Databases
+    - (2022) other proceedi | Proceedings of the 41st IEEE/ACM Internationa | 7p | Hardware Architecture of Graph Neural Network-Enabled Motion
+    - (2023) AAMAS main pro | Proceedings of the 2023 International Confere | 3p | Improving Quantal Cognitive Hierarchy Model Through Iterativ
+    - (2023) Companion volu | Companion Proceedings of the 2023 ACM/IEEE In | 3p | Social Robots to Encourage Play for Children with Physical D
+    - (2024) Companion volu | Companion Proceedings of the 26th Internation | 4p | Bespoke: Using LLM agents to generate just-in-time interface
+    - (2023) Companion volu | Companion Proceedings of the 2023 ACM/IEEE In | 5p | Uncertainty-Resolving Questions for Social Robots
+    - (2021) other proceedi | Proceedings of the 2021 International Confere | 1p | Socially Interactive Artificial Intelligence: Past, Present 
+    - (2021) AAMAS main pro | Proceedings of the 20th International Confere | 5p | Cognitive Homeostatic Agents
+    - (2022) other proceedi | Proceedings of the 30th ACM International Con | 3p | Autonomous UAV Cinematography
+    - (2022) (not proceedin | J. Artif. Int. Res. | 62p | A Logic-Based Explanation Generation Framework for Classical
+    - (2024) other proceedi | Proceedings of the 2024 International Confere | 5p | Gaze-Based Intention Recognition for Human-Robot Collaborati
+    - (2021) other proceedi | Proceedings of the 27th ACM Symposium on Virt | 3p | Immersive Visual Interaction with Autonomous Multi-Vehicle S
+    - (2024) other proceedi | Proceedings of the 32nd ACM International Con | 1p | From Assistants to Agents in the LLM Era
+    - (2021) Companion volu | Companion Publication of the 2020 Internation | 5p | Analysis of Mood Changes and Facial Expressions during Cogni
+    - (2021) other proceedi | Proceedings of the 13th Conference on Creativ | 4p | Millenia as Moment: A Triptych in 75 Colorgrams by Comp-syn
+    - (2021) other proceedi | Proceedings of the 22nd ACM Conference on Eco | 2p | Are Simple Mechanisms Optimal when Agents are Unsophisticate
+    - (2024) other proceedi | Proceedings of the 17th ACM International Con | 3p | Leveraging User Simulation to Develop and Evaluate Conversat
+    - (2024) AAMAS main pro | Proceedings of the 23rd International Confere | 3p | Decision Making in Non-Stationary Environments with Policy-A
+    - (2020) other proceedi | Proceedings of the 21st Annual Conference on  | 1p | An Interdisciplinary Approach for Teaching Artificial Intell
+    - (2024) Extended Abstr | Extended Abstracts of the CHI Conference on H | 12p | Comparing the Agency of Hybrid Meeting Remote Users in 2D an
+    - (2023) other proceedi | Proceedings of the 28th ACM Symposium on Acce | 3p | Poster: How to Raise a Robot - Beyond Access Control Constra
+    - (2021) other proceedi | Proceedings of the 14th ACM International Con | 2p | The 1st International Workshop on Machine Reasoning: Interna
+    - (2023) Companion volu | Proceedings of the 25th International Confere | 5p | Mobility and Utility in Robot Mediated Interaction: An Inter
+    - (2024) Companion volu | Companion Proceedings of the 2024 ACM/IEEE In | 5p | Software Architecture to Generate Assistive Behaviors for So
+    - (2023) other proceedi | Proceedings of the 26th ACM International Con | 2p | Poster Abstract: Stability Analysis of Planar Probabilistic 
+    - (2023) Extended Abstr | Extended Abstracts of the 2023 CHI Conference | 7p | Your mileage may vary: Case study of a robotic telepresence 
+    - (2020) Companion volu | Companion of the 2020 ACM/IEEE International  | 3p | Experimental Investigation on the Influence of Prior Knowled
+    - (2023) other proceedi | Proceedings of the Thirty-Third International | 9p | An efficient hybrid genetic algorithm for the quadratic trav
+    - (2024) other proceedi | Proceedings of the 33rd ACM International Con | 2p | Bridging Knowledge Gaps in LLMs via Function Calls
+    - (2024) other proceedi | Proceedings of the Thirty-Fourth Internationa | 5p | SLAMuZero: plan and learn to map for joint SLAM and navigati
+    - (2024) other proceedi | Proceedings of the 15th ACM International Con | 1p | Building Personality-Adaptive Conversational AI for Mental H
+    - (2024) AAMAS main pro | Proceedings of the 23rd International Confere | 3p | Computational Theory of Mind with Abstractions for Effective
+    - (2021) AAMAS main pro | Proceedings of the 20th International Confere | 3p | Scalable Multiple Robot Task Planning with Plan Merging and 
+    - (2023) other proceedi | Proceedings of the 8th ACM Symposium on Compu | 2p | Fold It: Creating Foldable 3D Volumes From Planar 2D Surface
+    - (2022) other proceedi | Proceedings of the 41st IEEE/ACM Internationa | 7p | Factor Graph Accelerator for LiDAR-Inertial Odometry (Invite
+    - (2021) other proceedi | Proceedings of the 13th Conference on Creativ | 2p | Recyclic: A VR Model Hybrid for A Futuristic Sustainable Cit
+    - (2024) (not proceedin | ACM Comput. Surv. | 36p | LiDAR-Based Place Recognition For Autonomous Driving: A Surv
+    - (2023) other proceedi | Proceedings of the 46th International ACM SIG | 4p | Proactive Conversational Agents in the Post-ChatGPT World
+    - (2022) (not proceedin |  | p | HRI '22: Proceedings of the 2022 ACM/IEEE International Conf
+    - (2024) (not proceedin | J. Hum.-Robot Interact. | 11p | Scarecrows in Oz: The Use of Large Language Models in HRI
+    - (2023) Companion volu | Companion Proceedings of the 2023 ACM/IEEE In | 3p | Social Robots Personalisation: At the Crossroads between Eng
+    - (2022) AAMAS main pro | Proceedings of the 21st International Confere | 3p | Engineering Normative and Cognitive Agents with Emotions and
+    - (2021) other proceedi | Proceedings of the 27th ACM SIGKDD Conference | 1p | Safe Learning in Robotics
+    - (2023) other proceedi | Proceedings of the 2023 International Worksho | 1p | Porting SYCL accelerated neural network frameworks to edge d
+    - (2022) other proceedi | Proceedings of the 9th ACM International Conf | 5p | Deep reinforcement learning with online data augmentation to
+    - (2022) other proceedi | Proceedings of the 45th International ACM SIG | 5p | TaskMAD: A Platform for Multimodal Task-Centric Knowledge-Gr
+    - (2023) other proceedi | Proceedings of the 24th International Confere | 8p | Invited Paper: Intelligent Agent Support for Achieving Low L
+    - (2020) other proceedi | Proceedings of the IEEE/ACM 15th Internationa | 5p | A role-based architecture for self-adaptive cyber-physical s
+    - (2023) other proceedi | Proceedings of the 46th International ACM SIG | 1p | Quantifying and Advancing Information Retrieval System Expla
+    - (2022) Companion volu | Companion Publication of the 2022 Internation | 6p | Symbiosis: Design and Development of Novel Soft Robotic Stru
+    - (2023) other proceedi | Proceedings of the 2023 Conference on Innovat | 1p | Structure and Content of the Quantum Architectures (Q-AR) Kn
+    - (2020) AAMAS main pro | Proceedings of the 19th International Confere | 3p | GUESs: Generative modeling of Unknown Environments and Spati
+    - (2020) AAMAS main pro | Proceedings of the 19th International Confere | 3p | Graph Neural Networks for Decentralized Path Planning
+
+Per-record detail: population_document_types.csv
