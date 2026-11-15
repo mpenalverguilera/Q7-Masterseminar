@@ -2,3 +2,4 @@
 .env
 
 gauber_26.pdf
+*.pyc
