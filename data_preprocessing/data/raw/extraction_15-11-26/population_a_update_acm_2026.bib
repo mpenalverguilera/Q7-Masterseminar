@@ -486,24 +486,6 @@ numpages = {40},
 keywords = {IoT, LLMs, digital twins, multi-agent systems, data analysis}
 }
 
-@inproceedings{10.1145/3779211.3795739,
-author = {Ranganathan, Srivaths and Dharmaratnakar, Abhishek and Sinha, Anushree and Das, Debanshu},
-title = {Multi-Agent Video Recommenders: Evolution, Patterns, and Open Challenges},
-year = {2026},
-isbn = {9798400723582},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3779211.3795739},
-doi = {10.1145/3779211.3795739},
-abstract = {Video recommender systems are among the most popular and impactful applications of AI, shaping content consumption and influencing culture for billions of users. Traditional single-model recommenders, which optimize static engagement metrics, are increasingly limited in addressing the dynamic requirements of modern platforms. In response, multi-agent architectures are redefining how video recommender systems serve, learn, and adapt to both users and datasets. These agent-based systems coordinate specialized agents responsible for video understanding, reasoning, memory, and feedback, to provide precise, explainable recommendations.In this survey, we trace the evolution of multi-agent video recommendation systems (MAVRS). We combine ideas from multi-agent recommender systems, foundation models, and conversational AI, culminating in the emerging field of large language model (LLM)-powered MAVRS. We present a taxonomy of collaborative patterns and analyze coordination mechanisms across diverse video domains, ranging from short-form clips to educational platforms. We discuss representative frameworks, including early multi-agent reinforcement learning (MARL) systems such as MMRF and recent LLM-driven architectures like MACRec and Agent4Rec, to illustrate these patterns. We also outline open challenges in scalability, multimodal understanding, incentive alignment, and identify research directions such as hybrid reinforcement learning-LLM systems, lifelong personalization and self-improving recommender systems.},
-booktitle = {Proceedings of the Nineteenth ACM International Conference on Web Search and Data Mining},
-pages = {174–181},
-numpages = {8},
-keywords = {recommender systems, large language models, multi-agent systems},
-location = {Boise, ID, USA},
-series = {WSDM Companion '26}
-}
-
 @inproceedings{10.1145/3770855.3818931,
 author = {Ge, Zhuohan and Li, Haoyang and Wang, Yubo and Hu, Nicole and Zhang, Chen Jason and Li, Qing},
 title = {ClinicalAgents: Multi-Agent Orchestration for Clinical Decision Making with Dual-Memory},
@@ -520,6 +502,24 @@ numpages = {12},
 keywords = {large language models, agent orchestration, multi-agent systems, clinical decision making, healthcare},
 location = {Jeju Island, Republic of Korea},
 series = {KDD '26}
+}
+
+@inproceedings{10.1145/3779211.3795739,
+author = {Ranganathan, Srivaths and Dharmaratnakar, Abhishek and Sinha, Anushree and Das, Debanshu},
+title = {Multi-Agent Video Recommenders: Evolution, Patterns, and Open Challenges},
+year = {2026},
+isbn = {9798400723582},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3779211.3795739},
+doi = {10.1145/3779211.3795739},
+abstract = {Video recommender systems are among the most popular and impactful applications of AI, shaping content consumption and influencing culture for billions of users. Traditional single-model recommenders, which optimize static engagement metrics, are increasingly limited in addressing the dynamic requirements of modern platforms. In response, multi-agent architectures are redefining how video recommender systems serve, learn, and adapt to both users and datasets. These agent-based systems coordinate specialized agents responsible for video understanding, reasoning, memory, and feedback, to provide precise, explainable recommendations.In this survey, we trace the evolution of multi-agent video recommendation systems (MAVRS). We combine ideas from multi-agent recommender systems, foundation models, and conversational AI, culminating in the emerging field of large language model (LLM)-powered MAVRS. We present a taxonomy of collaborative patterns and analyze coordination mechanisms across diverse video domains, ranging from short-form clips to educational platforms. We discuss representative frameworks, including early multi-agent reinforcement learning (MARL) systems such as MMRF and recent LLM-driven architectures like MACRec and Agent4Rec, to illustrate these patterns. We also outline open challenges in scalability, multimodal understanding, incentive alignment, and identify research directions such as hybrid reinforcement learning-LLM systems, lifelong personalization and self-improving recommender systems.},
+booktitle = {Proceedings of the Nineteenth ACM International Conference on Web Search and Data Mining},
+pages = {174–181},
+numpages = {8},
+keywords = {recommender systems, large language models, multi-agent systems},
+location = {Boise, ID, USA},
+series = {WSDM Companion '26}
 }
 
 @article{10.1145/3842390,
@@ -600,7 +600,7 @@ isbn = {9798400723179},
 publisher = {International Foundation for Autonomous Agents and Multiagent Systems},
 address = {Richland, SC},
 url = {https://doi.org/10.65109/TAVV6081},
-doi = {10.65109/tavv6081},
+doi = {10.65109/TAVV6081},
 abstract = {Multi-agent coordination without central control requires balancing safety and computational efficiency. We present a novel framework that transforms Level-k cognitive reasoning from a descriptive model of bounded rationality into a constructive planning algorithm for agent coordination. Our key insight is to replace Level-k reasoning's assumption of random Level-0 behavior with safety-oriented baselines where all agents compute conservative trajectories. Safety emerges naturally from the recursive structure: each reasoning level inherits and strengthens the safety margins of lower levels, creating cascading conservatism that prevents collisions without explicit constraints. Beyond ensuring safety, this hierarchical conservatism also provides a natural foundation for efficient planning. By integrating this reconstructed hierarchy with Monte Carlo Tree Search (MCTS), we achieve significant computational advantages through two complementary mechanisms: a Dynamic Interaction Graph that constrains candidate interactions and reduces complexity from exponential to linear in agent count, and Safety-aware Pruning within MCTS that eliminates infeasible actions before evaluation. We evaluate our framework on symmetric multi-agent intersections, demonstrating collision-free coordination and real-time efficiency across scenarios of varying complexity, highlighting its scalability and robustness for safety-critical planning.},
 booktitle = {Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems},
 pages = {394–402},
@@ -788,24 +788,6 @@ pages = {491–498},
 numpages = {8}
 }
 
-@inproceedings{10.1145/3786167.3788414,
-author = {Akshathala, Sreemaee and Adnan, Bassam and Ramesh, Mahisha and Vaidhyanathan, Karthik and Muhammed, Basil and Parthasarathy, Kannan},
-title = {Beyond Task Completion: An Assessment Framework for Evaluating Agentic AI Systems},
-year = {2026},
-isbn = {9798400723995},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3786167.3788414},
-doi = {10.1145/3786167.3788414},
-abstract = {Recent advances in agentic AI have shifted the focus from standalone Large Language Models (LLMs) to integrated systems that combine LLMs with tools, memory, and other agents to perform complex tasks. These multi-agent architectures enable coordinated reasoning, planning, and execution across diverse domains, allowing agents to collaboratively automate complex workflows. Despite these advances, evaluation and assessment of LLM agents and the multi-agent systems they constitute remain a fundamental challenge. Although various approaches have been proposed in the software engineering literature for evaluating conventional software components, existing methods for AI-based systems often overlook the non-deterministic nature of models. This non-determinism introduces behavioral uncertainty during execution, yet existing evaluations rely on binary task-completion metrics that fail to capture it. Evaluating agentic systems therefore requires examining additional dimensions, including the agent’s ability to invoke tools, ingest and retrieve memory, collaborate with other agents, and interact effectively with its environment. These challenges emerged during our ongoing industry collaboration with MontyCloud Inc., an industrial partner in the domain of Autonomous CloudOps, when we deployed an agentic system in production. These limitations surfaced during deployment, highlighting practical gaps in the current evaluation methods and the need for a systematic assessment of agent behavior beyond task outcomes. Informed by these observations and established definitions of agentic systems, we propose an end-to-end Agent Assessment Framework with four evaluation pillars encompassing LLMs, Memory, Tools, and Environment. We validate the framework on a representative Autonomous CloudOps use case, where experiments reveal behavioral deviations overlooked by conventional metrics, demonstrating its effectiveness in capturing runtime uncertainties.},
-booktitle = {Proceedings of the 2026 International Workshop on Agentic Engineering},
-pages = {9–17},
-numpages = {9},
-keywords = {Agentic AI, Assessment, Evaluation, AI-enabled systems, Software Engineering, CloudOps},
-location = {Rio de Janeiro, Brazil},
-series = {AGENT '26}
-}
-
 @inproceedings{10.1145/3845354.3845445,
 author = {Su, Tao and Sun, Li and Wang, Hui and Li, Yuehui},
 title = {Design and Implementation of a Multi-Agent Hybrid Expert System Architecture for Design Pattern Learning},
@@ -822,6 +804,24 @@ numpages = {6},
 keywords = {design pattern learning, hybrid expert system, intelligent tutoring, knowledge graph, large language model, multi-agent system},
 location = {Changsha, China},
 series = {IECT '26}
+}
+
+@inproceedings{10.1145/3786167.3788414,
+author = {Akshathala, Sreemaee and Adnan, Bassam and Ramesh, Mahisha and Vaidhyanathan, Karthik and Muhammed, Basil and Parthasarathy, Kannan},
+title = {Beyond Task Completion: An Assessment Framework for Evaluating Agentic AI Systems},
+year = {2026},
+isbn = {9798400723995},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3786167.3788414},
+doi = {10.1145/3786167.3788414},
+abstract = {Recent advances in agentic AI have shifted the focus from standalone Large Language Models (LLMs) to integrated systems that combine LLMs with tools, memory, and other agents to perform complex tasks. These multi-agent architectures enable coordinated reasoning, planning, and execution across diverse domains, allowing agents to collaboratively automate complex workflows. Despite these advances, evaluation and assessment of LLM agents and the multi-agent systems they constitute remain a fundamental challenge. Although various approaches have been proposed in the software engineering literature for evaluating conventional software components, existing methods for AI-based systems often overlook the non-deterministic nature of models. This non-determinism introduces behavioral uncertainty during execution, yet existing evaluations rely on binary task-completion metrics that fail to capture it. Evaluating agentic systems therefore requires examining additional dimensions, including the agent’s ability to invoke tools, ingest and retrieve memory, collaborate with other agents, and interact effectively with its environment. These challenges emerged during our ongoing industry collaboration with MontyCloud Inc., an industrial partner in the domain of Autonomous CloudOps, when we deployed an agentic system in production. These limitations surfaced during deployment, highlighting practical gaps in the current evaluation methods and the need for a systematic assessment of agent behavior beyond task outcomes. Informed by these observations and established definitions of agentic systems, we propose an end-to-end Agent Assessment Framework with four evaluation pillars encompassing LLMs, Memory, Tools, and Environment. We validate the framework on a representative Autonomous CloudOps use case, where experiments reveal behavioral deviations overlooked by conventional metrics, demonstrating its effectiveness in capturing runtime uncertainties.},
+booktitle = {Proceedings of the 2026 International Workshop on Agentic Engineering},
+pages = {9–17},
+numpages = {9},
+keywords = {Agentic AI, Assessment, Evaluation, AI-enabled systems, Software Engineering, CloudOps},
+location = {Rio de Janeiro, Brazil},
+series = {AGENT '26}
 }
 
 @article{10.1145/3828680,
@@ -1091,24 +1091,6 @@ month = sep,
 keywords = {Continuous Integration, Continuous Deployment, Large Language Models, Log Analysis, Root Cause Diagnosis}
 }
 
-@inproceedings{10.1145/3786335.3813170,
-author = {Taleb, Aiham and Afolabi, Zainab and Sousa, Joao and Seidel, Mathias},
-title = {Expansion-Contraction: A Multi-Agent Graph Traversal Pattern for Compound AI Systems},
-year = {2026},
-isbn = {9798400724152},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3786335.3813170},
-doi = {10.1145/3786335.3813170},
-abstract = {Compound AI systems that coordinate multiple specialized agents offer a promising path for complex reasoning tasks, yet principled architectural patterns for multi-agent coordination over structured data remain under-explored. We introduce Expansion-Contraction, a multi-agent graph traversal pattern in which an expansion phase walks a domain graph outward from a query origin, dynamically spawning ephemeral specialist agents at each node, and a contraction phase aggregates their findings inward to produce a verdict. Agent topology emerges isomorphically from the data graph rather than being hand-designed, and each agent operates on a small local context—avoiding the context-window saturation that degrades single-agent approaches on large graphs. We instantiate the pattern for supply chain root cause analysis, integrating domain-specific tools with temporal lead-time propagation. Across eight datasets (three real-world, five synthetic with controlled depth and width), Expansion-Contraction achieves 98.2% accuracy on a production supply chain (624 cases) and 100% on public benchmarks, outperforming single-agent baselines by 14+ percentage points while degrading gracefully as graph complexity increases. A deterministic depth-priority disambiguation heuristic, motivated by our failure analysis, further improves Dataset&nbsp;A accuracy to 99.5% (621/624, 95% CI [98.6%, 99.9%]). To assess transfer, we evaluate the pattern on a second domain—microservice dependency tracing over a 17-service DAG (100 scenarios)—where Expansion-Contraction reaches 88% overall accuracy and 85% on NLP-complex cases (vs. 55% for the next-best baseline). Investigation caching reduces token usage by up to 93.9%, concurrent path analysis yields up to 1.43 {\texttimes} speedup, and a production deployment demonstrates the pattern’s viability for enterprise-scale agentic systems.},
-booktitle = {Proceedings of the ACM Conference on AI and Agentic Systems},
-pages = {224–238},
-numpages = {15},
-keywords = {Compound AI Systems, Agentic Systems, Multi-Agent Coordination, Graph Traversal, Tool-Augmented Reasoning, Architectural Patterns, Supply Chain Root Cause Analysis},
-location = {San Jose, CA, USA},
-series = {CAIS '26}
-}
-
 @article{10.1145/3814961,
 author = {Zhu, Xingke and Zhang, Zhiyong and Zhu, Xinghui and Zhao, Kejing and Zhang, Hang and Zhang, Zhongya},
 title = {A Situation-Based Adaptive Defense Framework For IIoT Using Hierarchical Multi-Agent Reinforcement Learning},
@@ -1127,6 +1109,24 @@ month = jun,
 articleno = {44},
 numpages = {28},
 keywords = {IIoT security, Industrial situational awareness, Hierarchical multi-agent RL, Adaptive defense}
+}
+
+@inproceedings{10.1145/3786335.3813170,
+author = {Taleb, Aiham and Afolabi, Zainab and Sousa, Joao and Seidel, Mathias},
+title = {Expansion-Contraction: A Multi-Agent Graph Traversal Pattern for Compound AI Systems},
+year = {2026},
+isbn = {9798400724152},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3786335.3813170},
+doi = {10.1145/3786335.3813170},
+abstract = {Compound AI systems that coordinate multiple specialized agents offer a promising path for complex reasoning tasks, yet principled architectural patterns for multi-agent coordination over structured data remain under-explored. We introduce Expansion-Contraction, a multi-agent graph traversal pattern in which an expansion phase walks a domain graph outward from a query origin, dynamically spawning ephemeral specialist agents at each node, and a contraction phase aggregates their findings inward to produce a verdict. Agent topology emerges isomorphically from the data graph rather than being hand-designed, and each agent operates on a small local context—avoiding the context-window saturation that degrades single-agent approaches on large graphs. We instantiate the pattern for supply chain root cause analysis, integrating domain-specific tools with temporal lead-time propagation. Across eight datasets (three real-world, five synthetic with controlled depth and width), Expansion-Contraction achieves 98.2% accuracy on a production supply chain (624 cases) and 100% on public benchmarks, outperforming single-agent baselines by 14+ percentage points while degrading gracefully as graph complexity increases. A deterministic depth-priority disambiguation heuristic, motivated by our failure analysis, further improves Dataset&nbsp;A accuracy to 99.5% (621/624, 95% CI [98.6%, 99.9%]). To assess transfer, we evaluate the pattern on a second domain—microservice dependency tracing over a 17-service DAG (100 scenarios)—where Expansion-Contraction reaches 88% overall accuracy and 85% on NLP-complex cases (vs. 55% for the next-best baseline). Investigation caching reduces token usage by up to 93.9%, concurrent path analysis yields up to 1.43 {\texttimes} speedup, and a production deployment demonstrates the pattern’s viability for enterprise-scale agentic systems.},
+booktitle = {Proceedings of the ACM Conference on AI and Agentic Systems},
+pages = {224–238},
+numpages = {15},
+keywords = {Compound AI Systems, Agentic Systems, Multi-Agent Coordination, Graph Traversal, Tool-Augmented Reasoning, Architectural Patterns, Supply Chain Root Cause Analysis},
+location = {San Jose, CA, USA},
+series = {CAIS '26}
 }
 
 @inproceedings{10.1145/3795154.3795236,
@@ -1165,24 +1165,6 @@ location = {Cambridge, United Kingdom},
 series = {ICCBDC '26}
 }
 
-@inproceedings{10.1145/3805862.3805922,
-author = {Nguyen, Trong Thanh and Le, Quoc-Huy and Pham, Khanh Gia and Nguyen, Phuc Minh and Dang, Khuong Nhat and Pham, Thi-Thiet and Nguyen, Kien Chi},
-title = {A Multi-Agent System for Equity Analysis},
-year = {2026},
-isbn = {9798400721694},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3805862.3805922},
-doi = {10.1145/3805862.3805922},
-abstract = {Financial markets produce large volumes of heterogeneous data that must be synthesized to inform investment decisions and risk evaluation. Conventional machine learning models offer strong predictive performance but demand programming expertise and lack natural-language interactivity, while large language models provide fluent communication yet cannot independently perform numerical simulations or scenario-based reasoning. This paper introduces a multi-agent architecture that unifies analytical AI and generative AI to support equity analysis. The system is orchestrated by a Manager Agent and includes six specialized agents: a Chat Agent for conversational interaction, a Text-to-SQL Agent enabling natural-language access to structured databases, an Unstructured Data Agent for document retrieval, an ML/SHAP Agent for explainable stock-movement prediction, a Visualization Agent for generating decision-support plots, and a Scenario Analysis Agent for simulating perturbed market conditions. Through a unified natural-language interface, the system integrates structured market data with unstructured financial documents. Experiments on Vietnam stock market data (January 2024–August 2025) show strong performance across components: the Text-to-SQL agent achieves 90% validity on complex queries with iterative correction, the Unstructured Data agent attains 91.9% accuracy on document-grounded questions, and ML outputs align 100% with manual benchmarks. The proposed architecture accelerates analytical workflows while ensuring transparency and auditability, offering a practical foundation for deploying multi-agent AI systems in emerging market equity research and providing pathways for future extensions in trading, risk management, and compliance applications.},
-booktitle = {Proceedings of the 2026 11th International Conference on Intelligent Information Technology},
-pages = {391–396},
-numpages = {6},
-keywords = {Multi-agent systems; Large language models (LLMs); Unstructured data; Text-to-SQL; Explainable AI (SHAP); Scenario analysis; Equity analysis.},
-location = {Da Nang, Vietnam},
-series = {ICIIT '26}
-}
-
 @inproceedings{10.1145/3767308.3836592,
 author = {Yin, Haoran and Wen, Zhiyuan and Cao, Jiannong and Yuan, Bo and Yang, Ruosong},
 title = {FOCAL: Filtered On-device Continuous Activity Logging for Efficient Personal Desktop Summarization},
@@ -1219,6 +1201,24 @@ location = {San Jose, CA, USA},
 series = {CAIS '26}
 }
 
+@inproceedings{10.1145/3805862.3805922,
+author = {Nguyen, Trong Thanh and Le, Quoc-Huy and Pham, Khanh Gia and Nguyen, Phuc Minh and Dang, Khuong Nhat and Pham, Thi-Thiet and Nguyen, Kien Chi},
+title = {A Multi-Agent System for Equity Analysis},
+year = {2026},
+isbn = {9798400721694},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3805862.3805922},
+doi = {10.1145/3805862.3805922},
+abstract = {Financial markets produce large volumes of heterogeneous data that must be synthesized to inform investment decisions and risk evaluation. Conventional machine learning models offer strong predictive performance but demand programming expertise and lack natural-language interactivity, while large language models provide fluent communication yet cannot independently perform numerical simulations or scenario-based reasoning. This paper introduces a multi-agent architecture that unifies analytical AI and generative AI to support equity analysis. The system is orchestrated by a Manager Agent and includes six specialized agents: a Chat Agent for conversational interaction, a Text-to-SQL Agent enabling natural-language access to structured databases, an Unstructured Data Agent for document retrieval, an ML/SHAP Agent for explainable stock-movement prediction, a Visualization Agent for generating decision-support plots, and a Scenario Analysis Agent for simulating perturbed market conditions. Through a unified natural-language interface, the system integrates structured market data with unstructured financial documents. Experiments on Vietnam stock market data (January 2024–August 2025) show strong performance across components: the Text-to-SQL agent achieves 90% validity on complex queries with iterative correction, the Unstructured Data agent attains 91.9% accuracy on document-grounded questions, and ML outputs align 100% with manual benchmarks. The proposed architecture accelerates analytical workflows while ensuring transparency and auditability, offering a practical foundation for deploying multi-agent AI systems in emerging market equity research and providing pathways for future extensions in trading, risk management, and compliance applications.},
+booktitle = {Proceedings of the 2026 11th International Conference on Intelligent Information Technology},
+pages = {391–396},
+numpages = {6},
+keywords = {Multi-agent systems; Large language models (LLMs); Unstructured data; Text-to-SQL; Explainable AI (SHAP); Scenario analysis; Equity analysis.},
+location = {Da Nang, Vietnam},
+series = {ICIIT '26}
+}
+
 @inproceedings{10.1145/3833907.3833932,
 author = {Wang, Haiqing and Han, Siqi and Chen, Yili and Song, Shangren and Yu, Fuqiang},
 title = {ChainPen: Multi-Agent Autonomous Penetration Testing with Attack Graph Reasoning and Self-Healing Exploits},
@@ -1237,24 +1237,6 @@ location = {Jinan, China},
 series = {HP3C '26}
 }
 
-@inproceedings{10.1145/3774905.3794661,
-author = {Liu, Fei and Lin, Xinyu and Yu, Hanchao and Wu, Mingyuan and Wang, Jianyu and Zhang, Qiang and Zhao, Zhuokai and Xia, Yinglong and Zhang, Yao and Li, Weiwei and Gao, Mingze and Wang, Qifan and Zhang, Lizhu and Zhang, Benyu and Fan, Xiangjun},
-title = {RecoWorld: Building Simulated Environments for Agentic Recommender Systems},
-year = {2026},
-isbn = {9798400723087},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3774905.3794661},
-doi = {10.1145/3774905.3794661},
-abstract = {We present RecoWorld, a blueprint for building simulated environments tailored to agentic recommender systems. Such environments give agents a proper training space where they can learn from errors without impacting real users. RecoWorld distinguishes itself with a dual-view architecture: a simulated user and an agentic recommender engage in multi-turn interactions aimed at maximizing user retention. The user simulator reviews recommended items, updates its mindset, and when sensing potential user disengagement, generates reflective instructions. The agentic recommender adapts its recommendations by incorporating these user instructions and reasoning traces, creating a dynamic feedback loop that actively engages users. This process leverages the exceptional reasoning capabilities of modern LLMs. We explore diverse content representations within the simulator, including text-based, multimodal, and semantic ID modeling, and discuss how multi-turn RL enables the recommender to refine its strategies through iterative interactions. RecoWorld also supports multi-agent simulations, allowing creators to simulate the responses of targeted user populations. It marks an important first step toward recommender systems where users and agents collaboratively shape personalized information streams. We envision new interaction paradigms where ''user instructs, recommender responds,'' jointly optimizing user retention and engagement.},
-booktitle = {Companion Proceedings of the ACM Web Conference 2026},
-pages = {650–659},
-numpages = {10},
-keywords = {agentic recommender systems, simulated environments, evaluation, (multimodal) large language models, multi-turn interactions, instruction-following recommenders},
-location = {Dubai, United Arab Emirates},
-series = {WWW Companion '26}
-}
-
 @inproceedings{10.1145/3777577.3777726,
 author = {Cai, Qian and Kong, Xiangyong and Chen, Minghui and Zhou, Enjun and Liu, Yuhao and Li, Xiankai},
 title = {CardioAgent: A Multi-Agent Framework for Integrated Cardiovascular Decision Support},
@@ -1271,6 +1253,24 @@ numpages = {7},
 keywords = {CVDs, clinical decision-making, multi-agent},
 location = {Wuhan, China},
 series = {ISAIMS '25}
+}
+
+@inproceedings{10.1145/3774905.3794661,
+author = {Liu, Fei and Lin, Xinyu and Yu, Hanchao and Wu, Mingyuan and Wang, Jianyu and Zhang, Qiang and Zhao, Zhuokai and Xia, Yinglong and Zhang, Yao and Li, Weiwei and Gao, Mingze and Wang, Qifan and Zhang, Lizhu and Zhang, Benyu and Fan, Xiangjun},
+title = {RecoWorld: Building Simulated Environments for Agentic Recommender Systems},
+year = {2026},
+isbn = {9798400723087},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3774905.3794661},
+doi = {10.1145/3774905.3794661},
+abstract = {We present RecoWorld, a blueprint for building simulated environments tailored to agentic recommender systems. Such environments give agents a proper training space where they can learn from errors without impacting real users. RecoWorld distinguishes itself with a dual-view architecture: a simulated user and an agentic recommender engage in multi-turn interactions aimed at maximizing user retention. The user simulator reviews recommended items, updates its mindset, and when sensing potential user disengagement, generates reflective instructions. The agentic recommender adapts its recommendations by incorporating these user instructions and reasoning traces, creating a dynamic feedback loop that actively engages users. This process leverages the exceptional reasoning capabilities of modern LLMs. We explore diverse content representations within the simulator, including text-based, multimodal, and semantic ID modeling, and discuss how multi-turn RL enables the recommender to refine its strategies through iterative interactions. RecoWorld also supports multi-agent simulations, allowing creators to simulate the responses of targeted user populations. It marks an important first step toward recommender systems where users and agents collaboratively shape personalized information streams. We envision new interaction paradigms where ''user instructs, recommender responds,'' jointly optimizing user retention and engagement.},
+booktitle = {Companion Proceedings of the ACM Web Conference 2026},
+pages = {650–659},
+numpages = {10},
+keywords = {agentic recommender systems, simulated environments, evaluation, (multimodal) large language models, multi-turn interactions, instruction-following recommenders},
+location = {Dubai, United Arab Emirates},
+series = {WWW Companion '26}
 }
 
 @inproceedings{10.1145/3803437.3805531,
@@ -1469,24 +1469,6 @@ month = jul,
 keywords = {Hardware Security, Agentic EDA, Large Language Models, LLMs for Hardware}
 }
 
-@inproceedings{10.1145/3786335.3813125,
-author = {Hamadanian, Pouya and Karimi, Pantea and Nasr-Esfahany, Arash and Noorbakhsh, Kimia and Chandler, Joseph and ParandehGheibi, Ali and Alizadeh, Mohammad and Balakrishnan, Hari},
-title = {Glia: A Human-Inspired AI for Automated Systems Design and Optimization},
-year = {2026},
-isbn = {9798400724152},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3786335.3813125},
-doi = {10.1145/3786335.3813125},
-abstract = {Can AI autonomously design mechanisms for computer systems on par with the creativity and reasoning of human experts? We present Glia, an AI architecture for networked systems design that uses large language models (LLMs) in a human-inspired multi-agent workflow. Each agent specializes in reasoning, experimentation, and analysis, collaborating through an evaluation framework that grounds abstract reasoning in empirical feedback. Unlike prior ML-for-systems methods that optimize black-box policies, Glia generates interpretable designs and exposes its reasoning. When applied to a distributed GPU cluster for LLM inference, it produces new algorithms for request routing, scheduling, and auto-scaling that perform at human-expert levels in significantly less time, while yielding novel insights into workload behavior. Our results suggest that by combining reasoning LLMs with structured experimentation, an AI can produce creative and understandable designs for complex systems problems.},
-booktitle = {Proceedings of the ACM Conference on AI and Agentic Systems},
-pages = {61–84},
-numpages = {24},
-keywords = {AI for Systems, Algorithm Discovery, Autonomous Research, System Optimization, LLM Inference Serving},
-location = {San Jose, CA, USA},
-series = {CAIS '26}
-}
-
 @article{10.1145/3798285,
 author = {Radanliev, Petar and Maple, Carsten and Santos, Omar and Atefi, Kayvan},
 title = {SBOMs into Agentic AIBOMs: Schema Extensions, Agentic Orchestration and Reproducibility Evaluation},
@@ -1504,6 +1486,24 @@ month = apr,
 articleno = {8},
 numpages = {35},
 keywords = {Artificial Intelligence Bill of Materials (AIBOM), agentic AI, software provenance, SBOM extensions, CycloneDX, CSAF, VEX, runtime dependency analysis, reproducibility, software supply-chain security}
+}
+
+@inproceedings{10.1145/3786335.3813125,
+author = {Hamadanian, Pouya and Karimi, Pantea and Nasr-Esfahany, Arash and Noorbakhsh, Kimia and Chandler, Joseph and ParandehGheibi, Ali and Alizadeh, Mohammad and Balakrishnan, Hari},
+title = {Glia: A Human-Inspired AI for Automated Systems Design and Optimization},
+year = {2026},
+isbn = {9798400724152},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3786335.3813125},
+doi = {10.1145/3786335.3813125},
+abstract = {Can AI autonomously design mechanisms for computer systems on par with the creativity and reasoning of human experts? We present Glia, an AI architecture for networked systems design that uses large language models (LLMs) in a human-inspired multi-agent workflow. Each agent specializes in reasoning, experimentation, and analysis, collaborating through an evaluation framework that grounds abstract reasoning in empirical feedback. Unlike prior ML-for-systems methods that optimize black-box policies, Glia generates interpretable designs and exposes its reasoning. When applied to a distributed GPU cluster for LLM inference, it produces new algorithms for request routing, scheduling, and auto-scaling that perform at human-expert levels in significantly less time, while yielding novel insights into workload behavior. Our results suggest that by combining reasoning LLMs with structured experimentation, an AI can produce creative and understandable designs for complex systems problems.},
+booktitle = {Proceedings of the ACM Conference on AI and Agentic Systems},
+pages = {61–84},
+numpages = {24},
+keywords = {AI for Systems, Algorithm Discovery, Autonomous Research, System Optimization, LLM Inference Serving},
+location = {San Jose, CA, USA},
+series = {CAIS '26}
 }
 
 @inproceedings{10.1145/3795892.3795904,
@@ -1948,24 +1948,6 @@ location = {Hangzhou, China},
 series = {ICAICP '26}
 }
 
-@inproceedings{10.1145/3774904.3792599,
-author = {Dong, Kuicai and Huang, Shurui and Ye, Fangda and Han, Wei and Zhang, Zhi and Li, Dexun and Li, Wenjun and Yang, Qu and Wang, Gang and Wang, Yichao and Zhang, Chen and Liu, Yong},
-title = {Doc-Researcher: A Unified System for Multimodal Document Parsing and Deep Research},
-year = {2026},
-isbn = {9798400723070},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3774904.3792599},
-doi = {10.1145/3774904.3792599},
-abstract = {Deep Research systems have revolutionized how LLMs solve complex questions through iterative reasoning and evidence gathering. However, current systems remain fundamentally constrained to textual web data, overlooking the vast knowledge embedded in multimodal documents: scientific papers, technical reports, and financial documents where critical information exists in figures, tables, charts, and equations. Processing such documents demands sophisticated parsing to preserve visual semantics, intelligent chunking to maintain structural coherence, and adaptive retrieval across modalities, which are capabilities absent in existing systems. In response, we present Doc-Researcher, a unified system that bridges this gap through three integrated components: (i) deep multimodal parsing that preserves layout structure and visual semantics while creating multi-granular representations from chunk to document level, (ii) systematic retrieval architecture supporting text-only, vision-only, and hybrid paradigms with dynamic granularity selection, and (iii) iterative multi-agent workflows that decompose complex queries, progressively accumulate evidence, and synthesize comprehensive answers across documents and modalities. To enable rigorous evaluation, we introduce M4DocBench, the first benchmark for Multi-modal, Multi-hop, Multi-document, and Multi-turn deep research. Featuring 158 expert-annotated questions with complete evidence chains across 304 documents, M4DocBench tests capabilities that existing benchmarks cannot assess. Experiments demonstrate that Doc-Researcher achieves 50.6% accuracy, 3.4{\texttimes} better than state-of-the-art baselines, validating that effective document research requires not just better retrieval, but fundamentally deep parsing that preserve multimodal integrity and support iterative research. Our work establishes a new paradigm for conducting deep research on multimodal document collections.},
-booktitle = {Proceedings of the ACM Web Conference 2026},
-pages = {2349–2360},
-numpages = {12},
-keywords = {multimodal documet parsing, multimodal deep research},
-location = {Dubai, United Arab Emirates},
-series = {WWW '26}
-}
-
 @inproceedings{10.1145/3812836.3814750,
 author = {Zhao, Shangru and Wu, Yuxue and Zhang, Yuqing},
 title = {SemantiGuard: Intent-Aware Malicious Code Detection for IoT Agent Systems},
@@ -1982,6 +1964,24 @@ numpages = {6},
 keywords = {malicious code detection, cloud-edge systems, large language models, semantic analysis, IoT security, IoT agent systems},
 location = {Cambridge, United Kingdom},
 series = {MobiSys Workshop '26}
+}
+
+@inproceedings{10.1145/3774904.3792599,
+author = {Dong, Kuicai and Huang, Shurui and Ye, Fangda and Han, Wei and Zhang, Zhi and Li, Dexun and Li, Wenjun and Yang, Qu and Wang, Gang and Wang, Yichao and Zhang, Chen and Liu, Yong},
+title = {Doc-Researcher: A Unified System for Multimodal Document Parsing and Deep Research},
+year = {2026},
+isbn = {9798400723070},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3774904.3792599},
+doi = {10.1145/3774904.3792599},
+abstract = {Deep Research systems have revolutionized how LLMs solve complex questions through iterative reasoning and evidence gathering. However, current systems remain fundamentally constrained to textual web data, overlooking the vast knowledge embedded in multimodal documents: scientific papers, technical reports, and financial documents where critical information exists in figures, tables, charts, and equations. Processing such documents demands sophisticated parsing to preserve visual semantics, intelligent chunking to maintain structural coherence, and adaptive retrieval across modalities, which are capabilities absent in existing systems. In response, we present Doc-Researcher, a unified system that bridges this gap through three integrated components: (i) deep multimodal parsing that preserves layout structure and visual semantics while creating multi-granular representations from chunk to document level, (ii) systematic retrieval architecture supporting text-only, vision-only, and hybrid paradigms with dynamic granularity selection, and (iii) iterative multi-agent workflows that decompose complex queries, progressively accumulate evidence, and synthesize comprehensive answers across documents and modalities. To enable rigorous evaluation, we introduce M4DocBench, the first benchmark for Multi-modal, Multi-hop, Multi-document, and Multi-turn deep research. Featuring 158 expert-annotated questions with complete evidence chains across 304 documents, M4DocBench tests capabilities that existing benchmarks cannot assess. Experiments demonstrate that Doc-Researcher achieves 50.6% accuracy, 3.4{\texttimes} better than state-of-the-art baselines, validating that effective document research requires not just better retrieval, but fundamentally deep parsing that preserve multimodal integrity and support iterative research. Our work establishes a new paradigm for conducting deep research on multimodal document collections.},
+booktitle = {Proceedings of the ACM Web Conference 2026},
+pages = {2349–2360},
+numpages = {12},
+keywords = {multimodal documet parsing, multimodal deep research},
+location = {Dubai, United Arab Emirates},
+series = {WWW '26}
 }
 
 @inproceedings{10.1145/3816713.3818808,
@@ -2494,24 +2494,6 @@ pages = {4888–4892},
 numpages = {5}
 }
 
-@inproceedings{10.1145/3773078.3831772,
-author = {Chen, Zejun and Chen, Weiwei and Zhang, Suojuan and Zheng, Zhi and Jin, Dawei and Zhao, Ziwei and Xu, Tong and Cui, Jing and Long, Jiaqi and Chen, Enhong},
-title = {BiLPR: Bidirectional Teacher-Student Agent Interaction for Context-Aware Learning Path Recommendation},
-year = {2026},
-isbn = {9798400722844},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3773078.3831772},
-doi = {10.1145/3773078.3831772},
-abstract = {Learning path recommendation is a critical component of intelligent education systems, aiming to plan a personalized sequence of learning resources for each student based on their cognitive state. Existing methods predominantly rely on unidirectional modeling for recommendations, failing to adequately capture the bidirectional interaction between teachers and students. This leads to a lack of feedback-driven adaptation and difficulty in forming an effective instructional closed loop. Furthermore, current learning path recommendations are often limited to static student-exercise matching. They cannot perceive and respond to dynamic learning contexts, which results in insufficient adaptability. This limitation stems from an inadequate consideration of key contextual factors, including real-time cognitive states, interaction history, exercise semantics, and knowledge structures. To address these issues, this paper proposes a Bidirectional Teacher-Student Agent Interaction for Context-Aware Learning Path Recommendation (BiLPR), which implements a bidirectional, dynamic, and synergistic process. Specifically, the Teacher Agent integrates domain knowledge graphs with semantic reasoning to thoroughly mine features of the learning context. This enables dynamic exercise adaptation and recommendation strategies underpinned by knowledge transfer. The Student Agent simulates the evolution of dynamic cognitive states and behaviors during authentic learning processes, providing feedback on its performance. This interaction establishes a novel iterative closed loop of recommendation, feedback, and reflection. Evaluated on two real-world educational datasets, Junyi and ASSIST2009, the proposed method significantly outperforms baseline models in recommendation effectiveness. The code is available at https://github.com/czj9843/BiLPR.git.},
-booktitle = {Proceedings of the 20th ACM Conference on Recommender Systems},
-pages = {76–85},
-numpages = {10},
-keywords = {Learning Path Recommendation; Personalized Learning; Educational Agent; Large Language Model; Knowledge Tracing},
-location = {Minneapolis, USA},
-series = {RecSys '26}
-}
-
 @inproceedings{10.1145/3767308.3835463,
 author = {Shen, Yucheng and Wu, Jiulong and Huang, Jizhou and Yin, Dawei and Yan, Lingyong and Cao, Min},
 title = {VISOR: Agentic Visual Retrieval-Augmented Generation via Iterative Search and Over-horizon Reasoning},
@@ -2528,6 +2510,24 @@ numpages = {9},
 keywords = {visual retrieval-augmented generation, agentic reasoning, long-horizon reasoning, visual evidence management, reinforcement learning},
 location = {Rio de Janeiro, Brazil},
 series = {MM '26}
+}
+
+@inproceedings{10.1145/3773078.3831772,
+author = {Chen, Zejun and Chen, Weiwei and Zhang, Suojuan and Zheng, Zhi and Jin, Dawei and Zhao, Ziwei and Xu, Tong and Cui, Jing and Long, Jiaqi and Chen, Enhong},
+title = {BiLPR: Bidirectional Teacher-Student Agent Interaction for Context-Aware Learning Path Recommendation},
+year = {2026},
+isbn = {9798400722844},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3773078.3831772},
+doi = {10.1145/3773078.3831772},
+abstract = {Learning path recommendation is a critical component of intelligent education systems, aiming to plan a personalized sequence of learning resources for each student based on their cognitive state. Existing methods predominantly rely on unidirectional modeling for recommendations, failing to adequately capture the bidirectional interaction between teachers and students. This leads to a lack of feedback-driven adaptation and difficulty in forming an effective instructional closed loop. Furthermore, current learning path recommendations are often limited to static student-exercise matching. They cannot perceive and respond to dynamic learning contexts, which results in insufficient adaptability. This limitation stems from an inadequate consideration of key contextual factors, including real-time cognitive states, interaction history, exercise semantics, and knowledge structures. To address these issues, this paper proposes a Bidirectional Teacher-Student Agent Interaction for Context-Aware Learning Path Recommendation (BiLPR), which implements a bidirectional, dynamic, and synergistic process. Specifically, the Teacher Agent integrates domain knowledge graphs with semantic reasoning to thoroughly mine features of the learning context. This enables dynamic exercise adaptation and recommendation strategies underpinned by knowledge transfer. The Student Agent simulates the evolution of dynamic cognitive states and behaviors during authentic learning processes, providing feedback on its performance. This interaction establishes a novel iterative closed loop of recommendation, feedback, and reflection. Evaluated on two real-world educational datasets, Junyi and ASSIST2009, the proposed method significantly outperforms baseline models in recommendation effectiveness. The code is available at https://github.com/czj9843/BiLPR.git.},
+booktitle = {Proceedings of the 20th ACM Conference on Recommender Systems},
+pages = {76–85},
+numpages = {10},
+keywords = {Learning Path Recommendation; Personalized Learning; Educational Agent; Large Language Model; Knowledge Tracing},
+location = {Minneapolis, USA},
+series = {RecSys '26}
 }
 
 @inproceedings{10.1145/3770855.3817803,
@@ -2709,24 +2709,6 @@ location = {Rio de Janeiro, Brazil},
 series = {AMI '26}
 }
 
-@inproceedings{10.1145/3776574.3831202,
-author = {Rahimi, Hamed and Grislain, Cl{\'e}mence and Jacquet Cr{\'e}tides, Adrien and Sigaud, Olivier and Chetouani, Mohamed},
-title = {IntentVLM: Open-Vocabulary Intention Recognition through Forward–Inverse Modeling with Video-Language Models},
-year = {2026},
-isbn = {9798400723186},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3776574.3831202},
-doi = {10.1145/3776574.3831202},
-abstract = {Improving the effectiveness of human–robot interaction requires social robots to accurately infer human goals through robust intention understanding. This challenge is particularly critical in multimodal settings, where agents must integrate heterogeneous signals including text, visual cues to form a coherent interpretation of user intent. This paper presents IntentVLM, a novel two-stage video-language framework designed for open-vocabulary human intention recognition. The approach is inspired by forward-inverse modeling in cognitive science by decomposing intention understanding into goal candidate generation followed by structured inference through selection, effectively reducing hallucinations in latent reasoning. Evaluated on the IntentQA and Inst-IT Bench datasets, IntentVLM achieves state-of-the-art results with up to 80% accuracy, notably surpassing the baseline performance by 30% and matches human performance. Our findings demonstrate that this structured reasoning approach enhances open-vocabulary intention understanding without catastrophic forgetting, offering a robust foundation for human-centered robotics.},
-booktitle = {Proceedings of the 28th International Conference On Multimodal Interaction},
-pages = {892–901},
-numpages = {10},
-keywords = {Intention Recognition, Video-Language Models, Parameter Efficient Finetuning},
-location = {Napoli, Italy},
-series = {ICMI '26}
-}
-
 @article{10.14778/3836663.3836726,
 author = {Phani, Arnab and Strauss, Elias and Schelter, Sebastian},
 title = {stratum: A System Infrastructure for Massive Agent-Centric ML Workloads},
@@ -2743,6 +2725,24 @@ journal = {Proc. VLDB Endow.},
 month = sep,
 pages = {3799–3806},
 numpages = {8}
+}
+
+@inproceedings{10.1145/3776574.3831202,
+author = {Rahimi, Hamed and Grislain, Cl{\'e}mence and Jacquet Cr{\'e}tides, Adrien and Sigaud, Olivier and Chetouani, Mohamed},
+title = {IntentVLM: Open-Vocabulary Intention Recognition through Forward–Inverse Modeling with Video-Language Models},
+year = {2026},
+isbn = {9798400723186},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3776574.3831202},
+doi = {10.1145/3776574.3831202},
+abstract = {Improving the effectiveness of human–robot interaction requires social robots to accurately infer human goals through robust intention understanding. This challenge is particularly critical in multimodal settings, where agents must integrate heterogeneous signals including text, visual cues to form a coherent interpretation of user intent. This paper presents IntentVLM, a novel two-stage video-language framework designed for open-vocabulary human intention recognition. The approach is inspired by forward-inverse modeling in cognitive science by decomposing intention understanding into goal candidate generation followed by structured inference through selection, effectively reducing hallucinations in latent reasoning. Evaluated on the IntentQA and Inst-IT Bench datasets, IntentVLM achieves state-of-the-art results with up to 80% accuracy, notably surpassing the baseline performance by 30% and matches human performance. Our findings demonstrate that this structured reasoning approach enhances open-vocabulary intention understanding without catastrophic forgetting, offering a robust foundation for human-centered robotics.},
+booktitle = {Proceedings of the 28th International Conference On Multimodal Interaction},
+pages = {892–901},
+numpages = {10},
+keywords = {Intention Recognition, Video-Language Models, Parameter Efficient Finetuning},
+location = {Napoli, Italy},
+series = {ICMI '26}
 }
 
 @article{10.1145/3797115,
@@ -3554,24 +3554,6 @@ location = {Jeju Island, Republic of Korea},
 series = {KDD '26}
 }
 
-@inproceedings{10.1145/3801438.3801474,
-author = {Zhang, Denghui and Guo, Chenchen and Su, Ziyi and Xu, Jingting and Chen, Junhua},
-title = {Research on Retrieval-Augmented Generation (RAG) and Agentic Decision Optimization for Standard Essential Patents (SEPs)},
-year = {2026},
-isbn = {9798400721557},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3801438.3801474},
-doi = {10.1145/3801438.3801474},
-abstract = {The rapid evolution of 5G/6G communication technologies has led to a sharp increase in standard essential patents (SEPs), heightening the need for accurate retrieval and essentiality assessment to support licensing, infringement analysis, and royalty determination. However, existing keyword-based and off-the-shelf retrieval-augmented generation (RAG) methods struggle with the semantic gap between legal claim language and engineering terminology, as well as the deep hierarchical structure of 3GPP standards. To address these limitations, this paper proposes SEP-RAG-Agent, a domain-tailored framework that integrates a hierarchical communication-standards knowledge base, a hybrid dense-and-sparse indexing strategy, and an agentic decision module driven by large language models. Through multi-round query rewriting, retrieval, relevance judgement, and strategy refinement, the system adaptively optimizes retrieval paths and significantly mitigates hallucinations in long-document reasoning. Experiments on a 3GPP-SEP benchmark demonstrate substantial improvements over BM25, vanilla RAG, and HyDE in both retrieval metrics and claim-chart generation quality. By tightly coupling structured domain knowledge with agent-based reasoning, this work provides a scalable and interpretable approach to SEP essentiality analysis. Its methodology has important implications for automating patent–standard mapping, enhancing transparency in FRAND licensing, and enabling more reliable AI-assisted legal-tech systems across future 5G/6G and cross-domain standardization processes.},
-booktitle = {Proceedings of the 3rd International Conference on Machine Intelligence and Digital Applications},
-pages = {54–59},
-numpages = {6},
-keywords = {Agentic AI, Knowledge Graph, Multi-step Reasoning, Retrieval-Augmented Generation (RAG), Standard Essential Patents (SEPs)},
-location = {Xi'an, China},
-series = {MIDA 2026}
-}
-
 @inproceedings{10.1145/3770855.3818977,
 author = {Lei, Yu and Liu, Hao and Xie, Chengxing and Liu, Songjia and Yin, Zhiyu and Chen, Canyu and Li, Guohao and Torr, Philip and Wu, Zhen},
 title = {Are LLMs Socially Adaptive? Contrasting Belief Evolution in Large Language Models and Humans},
@@ -3588,6 +3570,24 @@ numpages = {12},
 keywords = {large language models, ai alignment, social simulation, behavioral economics, cognitive modeling},
 location = {Jeju Island, Republic of Korea},
 series = {KDD '26}
+}
+
+@inproceedings{10.1145/3801438.3801474,
+author = {Zhang, Denghui and Guo, Chenchen and Su, Ziyi and Xu, Jingting and Chen, Junhua},
+title = {Research on Retrieval-Augmented Generation (RAG) and Agentic Decision Optimization for Standard Essential Patents (SEPs)},
+year = {2026},
+isbn = {9798400721557},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3801438.3801474},
+doi = {10.1145/3801438.3801474},
+abstract = {The rapid evolution of 5G/6G communication technologies has led to a sharp increase in standard essential patents (SEPs), heightening the need for accurate retrieval and essentiality assessment to support licensing, infringement analysis, and royalty determination. However, existing keyword-based and off-the-shelf retrieval-augmented generation (RAG) methods struggle with the semantic gap between legal claim language and engineering terminology, as well as the deep hierarchical structure of 3GPP standards. To address these limitations, this paper proposes SEP-RAG-Agent, a domain-tailored framework that integrates a hierarchical communication-standards knowledge base, a hybrid dense-and-sparse indexing strategy, and an agentic decision module driven by large language models. Through multi-round query rewriting, retrieval, relevance judgement, and strategy refinement, the system adaptively optimizes retrieval paths and significantly mitigates hallucinations in long-document reasoning. Experiments on a 3GPP-SEP benchmark demonstrate substantial improvements over BM25, vanilla RAG, and HyDE in both retrieval metrics and claim-chart generation quality. By tightly coupling structured domain knowledge with agent-based reasoning, this work provides a scalable and interpretable approach to SEP essentiality analysis. Its methodology has important implications for automating patent–standard mapping, enhancing transparency in FRAND licensing, and enabling more reliable AI-assisted legal-tech systems across future 5G/6G and cross-domain standardization processes.},
+booktitle = {Proceedings of the 3rd International Conference on Machine Intelligence and Digital Applications},
+pages = {54–59},
+numpages = {6},
+keywords = {Agentic AI, Knowledge Graph, Multi-step Reasoning, Retrieval-Augmented Generation (RAG), Standard Essential Patents (SEPs)},
+location = {Xi'an, China},
+series = {MIDA 2026}
 }
 
 @inproceedings{10.1145/3757279.3785623,
@@ -3670,7 +3670,7 @@ isbn = {9798400723179},
 publisher = {International Foundation for Autonomous Agents and Multiagent Systems},
 address = {Richland, SC},
 url = {https://doi.org/10.65109/SAKL6648},
-doi = {10.65109/SAKL6648},
+doi = {10.65109/sakl6648},
 abstract = {Evaluating moral alignment in agents navigating conflicting, hierarchically structured human norms is a critical challenge at the intersection of AI safety, moral philosophy, and cognitive science. We introduce Morality Chains, a novel formalism for representing moral norms as ordered deontic constraints, and MoralityGym, a benchmark of 98 ethical-dilemma problems presented as trolley-dilemma-style Gymnasium environments. By decoupling task-solving from moral evaluation and introducing a novel morality metric, MoralityGym allows the integration of insights from psychology and philosophy into the evaluation of norm-sensitive reasoning. Baseline results with Safe RL methods reveal key limitations, underscoring the need for more principled approaches to ethical decision-making. This work provides a foundation for developing AI systems that behave more reliably, transparently, and ethically in complex real-world contexts.},
 booktitle = {Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems},
 pages = {1464–1472},
@@ -3696,24 +3696,6 @@ numpages = {11},
 keywords = {deep research agents, trajectory-aware evaluation, process-aware metrics, evaluation benchmark, agent robustness},
 location = {Dubai, United Arab Emirates},
 series = {WWW '26}
-}
-
-@inproceedings{10.1145/3797248.3816054,
-author = {Ramavarapu, Vikram and Johnson-Scott, Zachary and Gautam, Ashish and Kannan, Ramakrishnan},
-title = {Cross-Domain Reasoning for Neuromorphic Model Design},
-year = {2026},
-isbn = {9798400725203},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3797248.3816054},
-doi = {10.1145/3797248.3816054},
-abstract = {Designing performant neuromorphic models requires reasoning across neuroscience, neuromorphic computing, and machine learning, making it a natural target for cross-domain hypothesis generation. Our primary contribution is a multi-corpus knowledge graph spanning all three domains, which we show substantially increases cross-domain retrieval novelty over single-corpus baselines. We additionally introduce NeuKReAct, an agentic reasoning framework that iteratively retrieves from this graph and synthesizes design hypotheses via a step-by-step blackboard architecture, enabling structured compartmentalization of design decisions. Lastly, we introduce an execution head that translates hypotheses into structured design documents and runnable code. We evaluate novelty using a combinatorial creativity metric that measures cross-domain retrieval distance across the citation graph. Our results confirm that corpus breadth is the dominant driver of novelty. Moreover, we highlight a concrete instance of the novelty-utility tradeoff within NeuKReAct, underscoring a need for joint creativity evaluation, balancing both novelty and utility.},
-booktitle = {Proceedings of the 16th ACM International Green and Sustainable Computing Conference},
-pages = {97–102},
-numpages = {6},
-keywords = {Hypothesis generation, Knowledge graph reasoning, Neuromorphic computing, Biologically plausible learning, Automated scientific discovery},
-location = {Canandaigua, USA},
-series = {IGSC '26}
 }
 
 @inproceedings{10.1145/3805689.3806469,
@@ -3771,6 +3753,24 @@ month = jun,
 articleno = {FSE190},
 numpages = {24},
 keywords = {Large language model, Vulnerability detection}
+}
+
+@inproceedings{10.1145/3797248.3816054,
+author = {Ramavarapu, Vikram and Johnson-Scott, Zachary and Gautam, Ashish and Kannan, Ramakrishnan},
+title = {Cross-Domain Reasoning for Neuromorphic Model Design},
+year = {2026},
+isbn = {9798400725203},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3797248.3816054},
+doi = {10.1145/3797248.3816054},
+abstract = {Designing performant neuromorphic models requires reasoning across neuroscience, neuromorphic computing, and machine learning, making it a natural target for cross-domain hypothesis generation. Our primary contribution is a multi-corpus knowledge graph spanning all three domains, which we show substantially increases cross-domain retrieval novelty over single-corpus baselines. We additionally introduce NeuKReAct, an agentic reasoning framework that iteratively retrieves from this graph and synthesizes design hypotheses via a step-by-step blackboard architecture, enabling structured compartmentalization of design decisions. Lastly, we introduce an execution head that translates hypotheses into structured design documents and runnable code. We evaluate novelty using a combinatorial creativity metric that measures cross-domain retrieval distance across the citation graph. Our results confirm that corpus breadth is the dominant driver of novelty. Moreover, we highlight a concrete instance of the novelty-utility tradeoff within NeuKReAct, underscoring a need for joint creativity evaluation, balancing both novelty and utility.},
+booktitle = {Proceedings of the 16th ACM International Green and Sustainable Computing Conference},
+pages = {97–102},
+numpages = {6},
+keywords = {Hypothesis generation, Knowledge graph reasoning, Neuromorphic computing, Biologically plausible learning, Automated scientific discovery},
+location = {Canandaigua, USA},
+series = {IGSC '26}
 }
 
 @inproceedings{10.1145/3772318.3790400,
@@ -3845,6 +3845,22 @@ location = {Rome, Italy},
 series = {CIKM '26}
 }
 
+@article{10.1145/3849869,
+author = {Chen, Delang and Luo, Jizhou and Liu, Zhongli and Li, Xingji and Yang, Jianqun and Liu, Jiaxi},
+title = {Constraint-aware HLS optimization via LLM-based multi-role agent with iterative reflexion},
+year = {2026},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+issn = {1084-4309},
+url = {https://doi.org/10.1145/3849869},
+doi = {10.1145/3849869},
+abstract = {High-Level Synthesis (HLS) design productivity is often constrained by manual, expert-driven pragma tuning and the difficulty of balancing performance optimization with strict hardware resource limits. While automated Design Space Exploration (DSE) has been extensively studied, many existing approaches rely on open-loop estimation models or substantial training data, which can lead to physically unrealizable designs under tight resource budgets. In this work, we propose Reflex-HLS, a training-free agentic framework that formulates HLS optimization as a closed-loop, feedback-driven process grounded in physical synthesis outcomes. Reflex-HLS integrates Large Language Models (LLMs) within a Planner–Actor–Critic architecture, where optimization decisions are iteratively refined based on hardware-in-the-loop feedback from the vendor toolchain, ensuring physical realizability throughout the optimization process. Experimental results on PolyBench and MachSuite benchmarks, validated through full Vivado synthesis and implementation, demonstrate that Reflex-HLS achieves speedups of up to 48.41 {\texttimes} (e.g., on jacobi-2d) while strictly adhering to device resource constraints. Further evaluations across regular, irregular, and structured workloads show that the proposed framework generalizes beyond conventional compute kernels. Comparative studies against representative open-loop DSE methods, large foundation models operating without hardware feedback, and closed-loop heuristic search highlight the trade-offs among optimization paradigms, with Reflex-HLS producing more deployable and resource-efficient designs under tight resource budgets in the evaluated cases.},
+note = {Just Accepted},
+journal = {ACM Trans. Des. Autom. Electron. Syst.},
+month = oct,
+keywords = {High-Level Synthesis (HLS), Large Language Models (LLMs), Design Space Exploration (DSE), Retrieval-Augmented Generation (RAG), Field-Programmable Gate Arrays (FPGAs), Autonomous Agents}
+}
+
 @inproceedings{10.1145/3774904.3793020,
 author = {Fan, Bingbing and Chen, Lin and Li, Songwei and Yuan, Jian and Xu, Fengli and Hui, Pan and Li, Yong},
 title = {Invisible Walls in Cities: Designing LLM Agent to Predict Urban Segregation Experience with Social Media Content},
@@ -3861,22 +3877,6 @@ numpages = {11},
 keywords = {segregation, social media, large language model, human mobility},
 location = {Dubai, United Arab Emirates},
 series = {WWW '26}
-}
-
-@article{10.1145/3849869,
-author = {Chen, Delang and Luo, Jizhou and Liu, Zhongli and Li, Xingji and Yang, Jianqun and Liu, Jiaxi},
-title = {Constraint-aware HLS optimization via LLM-based multi-role agent with iterative reflexion},
-year = {2026},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-issn = {1084-4309},
-url = {https://doi.org/10.1145/3849869},
-doi = {10.1145/3849869},
-abstract = {High-Level Synthesis (HLS) design productivity is often constrained by manual, expert-driven pragma tuning and the difficulty of balancing performance optimization with strict hardware resource limits. While automated Design Space Exploration (DSE) has been extensively studied, many existing approaches rely on open-loop estimation models or substantial training data, which can lead to physically unrealizable designs under tight resource budgets. In this work, we propose Reflex-HLS, a training-free agentic framework that formulates HLS optimization as a closed-loop, feedback-driven process grounded in physical synthesis outcomes. Reflex-HLS integrates Large Language Models (LLMs) within a Planner–Actor–Critic architecture, where optimization decisions are iteratively refined based on hardware-in-the-loop feedback from the vendor toolchain, ensuring physical realizability throughout the optimization process. Experimental results on PolyBench and MachSuite benchmarks, validated through full Vivado synthesis and implementation, demonstrate that Reflex-HLS achieves speedups of up to 48.41 {\texttimes} (e.g., on jacobi-2d) while strictly adhering to device resource constraints. Further evaluations across regular, irregular, and structured workloads show that the proposed framework generalizes beyond conventional compute kernels. Comparative studies against representative open-loop DSE methods, large foundation models operating without hardware feedback, and closed-loop heuristic search highlight the trade-offs among optimization paradigms, with Reflex-HLS producing more deployable and resource-efficient designs under tight resource budgets in the evaluated cases.},
-note = {Just Accepted},
-journal = {ACM Trans. Des. Autom. Electron. Syst.},
-month = oct,
-keywords = {High-Level Synthesis (HLS), Large Language Models (LLMs), Design Space Exploration (DSE), Retrieval-Augmented Generation (RAG), Field-Programmable Gate Arrays (FPGAs), Autonomous Agents}
 }
 
 @inproceedings{10.1145/3785022.3785105,
@@ -3897,24 +3897,6 @@ location = {Bergen, Norway},
 series = {LAK '26}
 }
 
-@inproceedings{10.1145/3757279.3785641,
-author = {Hindsbo, Nikolaj and Ehsani, Sina and Mishra, Pragyana},
-title = {SCOPE: Real-Time Natural Language Camera Agent at the Edge: A Sim-to-Real Benchmark and Analysis of Open-Source Vision and Language Agents for PTZ Camera Tasks},
-year = {2026},
-isbn = {9798400721281},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3757279.3785641},
-doi = {10.1145/3757279.3785641},
-abstract = {Deploying language-driven agents in robotics requires evaluations that reflect real-world task demands: natural-language instructions with reproducible outcomes. Such agents must connect language models to callable perception and control tools, and be assessed using deployment-critical metrics including latency, accuracy, and error modes. We present SCOPE (Simulation and Camera Operations for Perception and Evaluation), a modular agent for natural-language, open-vocabulary pan–tilt–zoom (PTZ) camera control and visual scene understanding, designed explicitly for edge deployment. SCOPE operates both in a Blender-based simulation environment and on a physical PTZ camera, executing all perception, planning, and control locally at the deployment site using edge-accessible compute.    We introduce a Blender-based agent environment that exposes realistic PTZ control affordances and enables reproducible, language-driven tasks aligned with real-world camera operation. Using this environment, we release a 536-task benchmark spanning QA, single- and multi-step commands, counting, spatial reasoning, descriptions, and optical character recognition. Execution traces are combined with an LM-as-Judge to evaluate latency, accuracy, and error modes.    We evaluate 19 planner–perception model combinations pairing Qwen3 small language models (SLMs) with Moondream and Qwen vision–language models (VLMs) on our benchmark. Stronger SLMs substantially reduce hallucinations and improve tool routing, leading to more reliable closed-loop behavior. Once a sufficiently capable SLM is used, perception becomes the dominant performance bottleneck. Architectural choices further shape deployability: Mixture-of-Experts models on both the planning and perception side consistently match or exceed dense alternatives while operating at latencies and memory footprints comparable to much smaller networks. Quantization provides additional efficiency gains with minimal accuracy degradation. Together, these results identify a practical, sim-to-real–validated design point for real-time, edge-feasible language-driven PTZ control.},
-booktitle = {Proceedings of the 21st ACM/IEEE International Conference on Human-Robot Interaction},
-pages = {553–561},
-numpages = {9},
-keywords = {PTZ, agentic control, edge compute, human–robot interaction, simulation, small language models, vision–language models},
-location = {Edinburgh, Scotland, UK},
-series = {HRI '26}
-}
-
 @article{10.1145/3832100,
 author = {Xiong, Yunpeng and Zhang, Ting},
 title = {Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering},
@@ -3932,6 +3914,24 @@ month = oct,
 articleno = {ISSTA009},
 numpages = {24},
 keywords = {False Positives, LLM Agents, Static Application Security Testing}
+}
+
+@inproceedings{10.1145/3757279.3785641,
+author = {Hindsbo, Nikolaj and Ehsani, Sina and Mishra, Pragyana},
+title = {SCOPE: Real-Time Natural Language Camera Agent at the Edge: A Sim-to-Real Benchmark and Analysis of Open-Source Vision and Language Agents for PTZ Camera Tasks},
+year = {2026},
+isbn = {9798400721281},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3757279.3785641},
+doi = {10.1145/3757279.3785641},
+abstract = {Deploying language-driven agents in robotics requires evaluations that reflect real-world task demands: natural-language instructions with reproducible outcomes. Such agents must connect language models to callable perception and control tools, and be assessed using deployment-critical metrics including latency, accuracy, and error modes. We present SCOPE (Simulation and Camera Operations for Perception and Evaluation), a modular agent for natural-language, open-vocabulary pan–tilt–zoom (PTZ) camera control and visual scene understanding, designed explicitly for edge deployment. SCOPE operates both in a Blender-based simulation environment and on a physical PTZ camera, executing all perception, planning, and control locally at the deployment site using edge-accessible compute.    We introduce a Blender-based agent environment that exposes realistic PTZ control affordances and enables reproducible, language-driven tasks aligned with real-world camera operation. Using this environment, we release a 536-task benchmark spanning QA, single- and multi-step commands, counting, spatial reasoning, descriptions, and optical character recognition. Execution traces are combined with an LM-as-Judge to evaluate latency, accuracy, and error modes.    We evaluate 19 planner–perception model combinations pairing Qwen3 small language models (SLMs) with Moondream and Qwen vision–language models (VLMs) on our benchmark. Stronger SLMs substantially reduce hallucinations and improve tool routing, leading to more reliable closed-loop behavior. Once a sufficiently capable SLM is used, perception becomes the dominant performance bottleneck. Architectural choices further shape deployability: Mixture-of-Experts models on both the planning and perception side consistently match or exceed dense alternatives while operating at latencies and memory footprints comparable to much smaller networks. Quantization provides additional efficiency gains with minimal accuracy degradation. Together, these results identify a practical, sim-to-real–validated design point for real-time, edge-feasible language-driven PTZ control.},
+booktitle = {Proceedings of the 21st ACM/IEEE International Conference on Human-Robot Interaction},
+pages = {553–561},
+numpages = {9},
+keywords = {PTZ, agentic control, edge compute, human–robot interaction, simulation, small language models, vision–language models},
+location = {Edinburgh, Scotland, UK},
+series = {HRI '26}
 }
 
 @inproceedings{10.1145/3805712.3809675,
@@ -4006,24 +4006,6 @@ location = {Melbourne, VIC, Australia},
 series = {SIGIR '26}
 }
 
-@inproceedings{10.1145/3794763.3794804,
-author = {Alakmeh, Tarek and Anderson, Norman and Jackson, Victoria and Pereira, Guilherme Vaz and Akirmak, Umit and Estey, Anthony and Prikladnicki, Rafael and van der Hoek, Andr{\'e} and Storey, Margaret-Anne and Fritz, Thomas},
-title = {Grasping AI Reliance in Program Comprehension and Coding through the AIRELI Persona Taxonomy},
-year = {2026},
-isbn = {9798400724824},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3794763.3794804},
-doi = {10.1145/3794763.3794804},
-abstract = {Artificial Intelligence (AI) assistance has become an integral part of software development, helping developers plan, explain, and generate code. As the boundary between human agency and AI reliance blurs, traditional measures of program comprehension, such as task success or completion time, increasingly capture AI effectiveness rather than the depth of human understanding. Without a better understanding of how developers rely on AI and how it replaces human expertise, it is difficult to assess its short- and long-term effects on comprehension and capability. We conducted a controlled study with 21 participants working on two realistic change tasks, with or without AI assistance. Using quantitative and qualitative data from screen recordings, performance metrics, and questionnaires, we performed a thematic analysis and derived nine key characteristics that informed three AI reliance personas: self-sufficient, understanding-gated, and AI-steered developers. Analyzing participants through this persona lens revealed substantial differences in comprehension and capability that aggregate comparisons between AI and No AI conditions masked. Self-sufficient developers demonstrated deep understanding, understanding-gated developers retained conceptual understanding but relied on AI for execution, and AI-steered developers completed tasks quickly yet without meaningful comprehension. These findings highlight the importance of accounting for AI reliance, as short-term AI-assisted productivity gains can mask a growing comprehension debt, where cognitive work is outsourced to AI at the expense of human expertise and sustainable skill development.},
-booktitle = {Proceedings of the 2026 34th IEEE/ACM International Conference on Program Comprehension},
-pages = {123–134},
-numpages = {12},
-keywords = {Program comprehension, code comprehension, AI reliance, controlled study},
-location = {Rio de Janeiro, Brazil},
-series = {ICPC '26}
-}
-
 @inproceedings{10.1145/3744916.3787778,
 author = {Ahmed, Syed Yusuf and Feng, Shiwei and Bae, Chanwoo and Barrus, Calix and Zhang, Xiangyu},
 title = {SpecOps: A Fully Automated AI Agent Testing Framework in Real-World GUI Environments},
@@ -4040,6 +4022,24 @@ numpages = {13},
 keywords = {Large Language Models, Autonomous Agents, End-to-End Testing, Prompt Engineering, Test Automation, Black-box Testing},
 location = {Rio de Janeiro, Brazil},
 series = {ICSE '26}
+}
+
+@inproceedings{10.1145/3794763.3794804,
+author = {Alakmeh, Tarek and Anderson, Norman and Jackson, Victoria and Pereira, Guilherme Vaz and Akirmak, Umit and Estey, Anthony and Prikladnicki, Rafael and van der Hoek, Andr{\'e} and Storey, Margaret-Anne and Fritz, Thomas},
+title = {Grasping AI Reliance in Program Comprehension and Coding through the AIRELI Persona Taxonomy},
+year = {2026},
+isbn = {9798400724824},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3794763.3794804},
+doi = {10.1145/3794763.3794804},
+abstract = {Artificial Intelligence (AI) assistance has become an integral part of software development, helping developers plan, explain, and generate code. As the boundary between human agency and AI reliance blurs, traditional measures of program comprehension, such as task success or completion time, increasingly capture AI effectiveness rather than the depth of human understanding. Without a better understanding of how developers rely on AI and how it replaces human expertise, it is difficult to assess its short- and long-term effects on comprehension and capability. We conducted a controlled study with 21 participants working on two realistic change tasks, with or without AI assistance. Using quantitative and qualitative data from screen recordings, performance metrics, and questionnaires, we performed a thematic analysis and derived nine key characteristics that informed three AI reliance personas: self-sufficient, understanding-gated, and AI-steered developers. Analyzing participants through this persona lens revealed substantial differences in comprehension and capability that aggregate comparisons between AI and No AI conditions masked. Self-sufficient developers demonstrated deep understanding, understanding-gated developers retained conceptual understanding but relied on AI for execution, and AI-steered developers completed tasks quickly yet without meaningful comprehension. These findings highlight the importance of accounting for AI reliance, as short-term AI-assisted productivity gains can mask a growing comprehension debt, where cognitive work is outsourced to AI at the expense of human expertise and sustainable skill development.},
+booktitle = {Proceedings of the 2026 34th IEEE/ACM International Conference on Program Comprehension},
+pages = {123–134},
+numpages = {12},
+keywords = {Program comprehension, code comprehension, AI reliance, controlled study},
+location = {Rio de Janeiro, Brazil},
+series = {ICPC '26}
 }
 
 @inproceedings{10.1145/3774904.3792314,
@@ -4078,24 +4078,6 @@ location = {Changsha, China},
 series = {DEIT '26}
 }
 
-@inproceedings{10.1145/3840749.3841573,
-author = {Joshi, Rahul and Mehta, Jitesh and Sivashunmugam, Adarshan Naiynar},
-title = {Adaptive Agentic Routing at Scale: Orchestrating Multi-Modal Video Search Under Strict Latency and Device Constraints},
-year = {2026},
-isbn = {9798400729355},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3840749.3841573},
-doi = {10.1145/3840749.3841573},
-abstract = {Deploying Retrieval-Augmented Generation (RAG) in large-scale multi-modal search surfaces a fundamental tension we term the RAG trilemma: search accuracy, strict latency constraints, and sustainable inference economics cannot be simultaneously satisfied by a monolithic pipeline. This problem is particularly acute on streaming devices and smart televisions. On these platforms, user input is inherently multi-modal (voice, remote, on-screen context, conversational history), every query carries a hard real-time deadline, and strict operating margins make efficient solutions critical for content discovery. We present Context-Aware Adaptive Routing (CAAR), a production framework deployed on a major streaming-media ecosystem that resolves this trilemma through per-query, multi-modal orchestration. A lightweight LLM controller ingests a fused representation of the augmented query, visual context, conversational history, and device-capability profile. It then emits a structured execution plan, dispatching each request to the most cost-effective retrieval tier sufficient for its complexity—ranging from a sub-200&nbsp;ms attribute lookup to full agentic, multi-modal RAG. In a comprehensive offline evaluation over 6 million production queries across five retrieval configurations and three LLM backends, CAAR achieved a 15.1 {\texttimes} reduction in cost-per-query and a 26 {\texttimes} latency improvement on structured queries while maintaining comparable relevance. We demonstrate that intelligent routing with a lightweight model matches or exceeds the relevance of uniform invocation with frontier LLMs at a fraction of the cost. Finally, we detail the multi-modal architecture, our three-phase deployment methodology, and key operational lessons. Ultimately, we demonstrate that accurately predicting query and session complexity is a highly effective method for satisfying strict cost and latency constraints while matching the user experience and accuracy of best-in-class LLMs.},
-booktitle = {Proceedings of the 2nd International Workshop on Efficient Representation Learning for Multimodal Information Retrieval},
-pages = {38–45},
-numpages = {8},
-keywords = {query routing, retrieval-augmented generation, multi-modal search, adaptive retrieval, video search, device-aware inference, LLM orchestration},
-location = {Rio de Janeiro, Brazil},
-series = {EReL-MIR '26}
-}
-
 @inproceedings{10.1145/3788550.3794878,
 author = {Perdomo, Juan Felipe and Braberman, V{\'i}ctor A. and Uchitel, Sebastian and Zudaire, Sebasti{\'a}n},
 title = {Reasoning About Hidden Hybrid Assumptions in Assured Temporal Missions},
@@ -4112,6 +4094,24 @@ numpages = {14},
 keywords = {hybrid systems, temporal logic, mission synthesis, controller synthesis, runtime assurance},
 location = {Rio de Janeiro, Brazil},
 series = {SEAMS '26}
+}
+
+@inproceedings{10.1145/3840749.3841573,
+author = {Joshi, Rahul and Mehta, Jitesh and Sivashunmugam, Adarshan Naiynar},
+title = {Adaptive Agentic Routing at Scale: Orchestrating Multi-Modal Video Search Under Strict Latency and Device Constraints},
+year = {2026},
+isbn = {9798400729355},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3840749.3841573},
+doi = {10.1145/3840749.3841573},
+abstract = {Deploying Retrieval-Augmented Generation (RAG) in large-scale multi-modal search surfaces a fundamental tension we term the RAG trilemma: search accuracy, strict latency constraints, and sustainable inference economics cannot be simultaneously satisfied by a monolithic pipeline. This problem is particularly acute on streaming devices and smart televisions. On these platforms, user input is inherently multi-modal (voice, remote, on-screen context, conversational history), every query carries a hard real-time deadline, and strict operating margins make efficient solutions critical for content discovery. We present Context-Aware Adaptive Routing (CAAR), a production framework deployed on a major streaming-media ecosystem that resolves this trilemma through per-query, multi-modal orchestration. A lightweight LLM controller ingests a fused representation of the augmented query, visual context, conversational history, and device-capability profile. It then emits a structured execution plan, dispatching each request to the most cost-effective retrieval tier sufficient for its complexity—ranging from a sub-200&nbsp;ms attribute lookup to full agentic, multi-modal RAG. In a comprehensive offline evaluation over 6 million production queries across five retrieval configurations and three LLM backends, CAAR achieved a 15.1 {\texttimes} reduction in cost-per-query and a 26 {\texttimes} latency improvement on structured queries while maintaining comparable relevance. We demonstrate that intelligent routing with a lightweight model matches or exceeds the relevance of uniform invocation with frontier LLMs at a fraction of the cost. Finally, we detail the multi-modal architecture, our three-phase deployment methodology, and key operational lessons. Ultimately, we demonstrate that accurately predicting query and session complexity is a highly effective method for satisfying strict cost and latency constraints while matching the user experience and accuracy of best-in-class LLMs.},
+booktitle = {Proceedings of the 2nd International Workshop on Efficient Representation Learning for Multimodal Information Retrieval},
+pages = {38–45},
+numpages = {8},
+keywords = {query routing, retrieval-augmented generation, multi-modal search, adaptive retrieval, video search, device-aware inference, LLM orchestration},
+location = {Rio de Janeiro, Brazil},
+series = {EReL-MIR '26}
 }
 
 @inproceedings{10.1145/3786304.3788844,
@@ -4132,24 +4132,6 @@ location = {Seattle, USA},
 series = {CHIIR '26}
 }
 
-@inproceedings{10.1145/3770855.3817619,
-author = {Tang, Jiakai and Chen, Wen and Luo, Yujie and Xi, Xunke and Chao, Yi and Chen, Dian and Gao, Zhujin and Li, Yang and Sun, Fei and Feng, Xueyang and Dai, Sunhao and Chen, Xu and Wu, Jian and Jiang, Yuning and Zheng, Bo},
-title = {Interactive Recommendation Agent with Active User Commands},
-year = {2026},
-isbn = {9798400722592},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3770855.3817619},
-doi = {10.1145/3770855.3817619},
-abstract = {Traditional recommender systems rely on passive feedback mechanisms that limit users to simple choices such as like and dislike. However, these coarse-grained signals fail to capture users' nuanced behavior motivations and intentions. In turn, current systems cannot also distinguish which specific item attributes drive user satisfaction or dissatisfaction, resulting in inaccurate preference modeling. These fundamental limitations create a persistent gap between user intentions and system interpretations, ultimately undermining user satisfaction and harming system effectiveness. To address these limitations, we introduce the Interactive Recommendation Feed (IRF), a pioneering paradigm that enables natural language commands within mainstream recommendation feeds. Unlike traditional systems that confine users to passive implicit behavioral influence, IRF empowers active explicit control over recommendation policies through real-time linguistic commands. To support this paradigm, we develop RecBot, a dual-agent architecture where a Parser Agent transforms linguistic expressions into structured preferences and a Planner Agent dynamically orchestrates adaptive tool chains for on-the-fly policy adjustment. To enable practical deployment, we employ simulation-augmented knowledge distillation to achieve efficient performance while maintaining strong reasoning capabilities. Through extensive offline and long-term online experiments, RecBot shows significant improvements in both user satisfaction and business outcomes.},
-booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2},
-pages = {4580–4591},
-numpages = {12},
-keywords = {interactive recommendation, large language models, agent},
-location = {Jeju Island, Republic of Korea},
-series = {KDD '26}
-}
-
 @inproceedings{10.1145/3770855.3817454,
 author = {Wang, Ziting and Zhang, Shize and Yuan, Haitao and Zhu, Jinwei and Dong, Wei and Cong, Gao},
 title = {FDABench: A Benchmark for Data Agents on Analytical Queries over Heterogeneous Data},
@@ -4164,6 +4146,24 @@ booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discover
 pages = {9985–9996},
 numpages = {12},
 keywords = {data agent, analytical database},
+location = {Jeju Island, Republic of Korea},
+series = {KDD '26}
+}
+
+@inproceedings{10.1145/3770855.3817619,
+author = {Tang, Jiakai and Chen, Wen and Luo, Yujie and Xi, Xunke and Chao, Yi and Chen, Dian and Gao, Zhujin and Li, Yang and Sun, Fei and Feng, Xueyang and Dai, Sunhao and Chen, Xu and Wu, Jian and Jiang, Yuning and Zheng, Bo},
+title = {Interactive Recommendation Agent with Active User Commands},
+year = {2026},
+isbn = {9798400722592},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3770855.3817619},
+doi = {10.1145/3770855.3817619},
+abstract = {Traditional recommender systems rely on passive feedback mechanisms that limit users to simple choices such as like and dislike. However, these coarse-grained signals fail to capture users' nuanced behavior motivations and intentions. In turn, current systems cannot also distinguish which specific item attributes drive user satisfaction or dissatisfaction, resulting in inaccurate preference modeling. These fundamental limitations create a persistent gap between user intentions and system interpretations, ultimately undermining user satisfaction and harming system effectiveness. To address these limitations, we introduce the Interactive Recommendation Feed (IRF), a pioneering paradigm that enables natural language commands within mainstream recommendation feeds. Unlike traditional systems that confine users to passive implicit behavioral influence, IRF empowers active explicit control over recommendation policies through real-time linguistic commands. To support this paradigm, we develop RecBot, a dual-agent architecture where a Parser Agent transforms linguistic expressions into structured preferences and a Planner Agent dynamically orchestrates adaptive tool chains for on-the-fly policy adjustment. To enable practical deployment, we employ simulation-augmented knowledge distillation to achieve efficient performance while maintaining strong reasoning capabilities. Through extensive offline and long-term online experiments, RecBot shows significant improvements in both user satisfaction and business outcomes.},
+booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2},
+pages = {4580–4591},
+numpages = {12},
+keywords = {interactive recommendation, large language models, agent},
 location = {Jeju Island, Republic of Korea},
 series = {KDD '26}
 }
@@ -4387,24 +4387,6 @@ location = {Tokyo, Japan},
 series = {RCVE '26}
 }
 
-@inproceedings{10.1145/3805712.3809528,
-author = {Zhao, Heng and Ong, Yew-Soon and Zhou, Joey Tianyi},
-title = {Agentic Spatio-Temporal Grounding via Collaborative Reasoning},
-year = {2026},
-isbn = {9798400725999},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3805712.3809528},
-doi = {10.1145/3805712.3809528},
-abstract = {Spatio-Temporal Video Grounding (STVG) aims to retrieve the spatio-temporal tube of a target object or person in a video given a text query. Most existing approaches perform frame-wise spatial localization within a predicted temporal span, resulting in redundant computation, heavy supervision requirements, and limited generalization. Weakly-supervised variants mitigate annotation costs but remain constrained by the dataset-level train-and-fit paradigm with an inferior performance. To address these challenges, we propose the Agentic Spatio-Temporal Grounder (ASTG) framework for the task of STVG in an open-world and zero-shot setting. Specifically, two specialized agents SRA (Spatial Reasoning Agent) and TRA (Temporal Reasoning Agent) constructed leveraging modern Multi-modal Large Language Models (MLLMs) work collaboratively to retrieve the target tube in an autonomous and self-guided manner. Following a propose-and-evaluation paradigm, ASTG duly decouples spatio-temporal reasoning and automates the tube extraction, verification and temporal localization processes. With a dedicated visual memory and dialogue context, ASTG achieves architectural efficiency by minimizing the number of reasoning calls compared to exhaustive per-frame reasoning, eliminating the logical redundancy inherent in joint-reasoning systems. Experiments on popular benchmarks demonstrate the superiority of the proposed approach where it outperforms existing weakly-supervised and zero-shot approaches by a margin and is comparable to some of the fully-supervised methods.},
-booktitle = {Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval},
-pages = {2475–2485},
-numpages = {11},
-keywords = {ai agent, spatio-temporal video grounding, multi-modal large language models, collaborative reasoning.},
-location = {Melbourne, VIC, Australia},
-series = {SIGIR '26}
-}
-
 @inproceedings{10.1145/3802133.3802306,
 author = {Zhao, Xiuhua and Lang, Boyang},
 title = {Development and Practice of a Design Thinking Course Teaching Agent Based on Large Language Models},
@@ -4421,6 +4403,24 @@ numpages = {6},
 keywords = {Design thinking, Large language model, Reasoning enhancement, Teaching agent},
 location = {Shanghai, China},
 series = {IECA 2026}
+}
+
+@inproceedings{10.1145/3805712.3809528,
+author = {Zhao, Heng and Ong, Yew-Soon and Zhou, Joey Tianyi},
+title = {Agentic Spatio-Temporal Grounding via Collaborative Reasoning},
+year = {2026},
+isbn = {9798400725999},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3805712.3809528},
+doi = {10.1145/3805712.3809528},
+abstract = {Spatio-Temporal Video Grounding (STVG) aims to retrieve the spatio-temporal tube of a target object or person in a video given a text query. Most existing approaches perform frame-wise spatial localization within a predicted temporal span, resulting in redundant computation, heavy supervision requirements, and limited generalization. Weakly-supervised variants mitigate annotation costs but remain constrained by the dataset-level train-and-fit paradigm with an inferior performance. To address these challenges, we propose the Agentic Spatio-Temporal Grounder (ASTG) framework for the task of STVG in an open-world and zero-shot setting. Specifically, two specialized agents SRA (Spatial Reasoning Agent) and TRA (Temporal Reasoning Agent) constructed leveraging modern Multi-modal Large Language Models (MLLMs) work collaboratively to retrieve the target tube in an autonomous and self-guided manner. Following a propose-and-evaluation paradigm, ASTG duly decouples spatio-temporal reasoning and automates the tube extraction, verification and temporal localization processes. With a dedicated visual memory and dialogue context, ASTG achieves architectural efficiency by minimizing the number of reasoning calls compared to exhaustive per-frame reasoning, eliminating the logical redundancy inherent in joint-reasoning systems. Experiments on popular benchmarks demonstrate the superiority of the proposed approach where it outperforms existing weakly-supervised and zero-shot approaches by a margin and is comparable to some of the fully-supervised methods.},
+booktitle = {Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+pages = {2475–2485},
+numpages = {11},
+keywords = {ai agent, spatio-temporal video grounding, multi-modal large language models, collaborative reasoning.},
+location = {Melbourne, VIC, Australia},
+series = {SIGIR '26}
 }
 
 @inproceedings{10.1145/3811238.3811547,
@@ -4840,24 +4840,6 @@ location = {Rio de Janeiro, Brazil},
 series = {Mulsemedia '26}
 }
 
-@inproceedings{10.1145/3786335.3813129,
-author = {Otani, Naoki and Bhutani, Nikita and Kim, Hannah and Zhang, Dan and Hruschka, Estevam},
-title = {Do Agents Need to Plan Step-by-Step? Rethinking Planning Horizon in Data-Centric Tool Calling},
-year = {2026},
-isbn = {9798400724152},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3786335.3813129},
-doi = {10.1145/3786335.3813129},
-abstract = {Explicit planning is a critical capability for LLM-based agents solving complex data-centric tasks, which require precise tool calling over external data sources. Existing strategies fall into two paradigms based on planning horizon: (1) full-horizon (FH), which generates a complete plan before execution, and (2) single-step horizon (SH), which interleaves each action (tool call) with incremental reasoning and observation. While step-by-step execution is a common default under the assumption that eager execution monitoring is necessary for adaptability, we revisit this assumption for well-defined data-centric tasks. Our controlled empirical study isolates planning horizon as the key architectural feature and systematically analyzes the effects of topological complexity and tool robustness on both paradigms. Our experiments across Knowledge Base Question Answering and Multi-hop QA show that FH planning with lazy replanning achieves accuracy parity with SH across varying depths, breadths, and robustness levels, while using 2–3 {\texttimes} fewer tokens. These findings suggest that for well-defined data-centric tasks, eager step-wise monitoring is often unnecessary, and full-horizon planning with on-demand replanning can offer a more efficient default.},
-booktitle = {Proceedings of the ACM Conference on AI and Agentic Systems},
-pages = {375–403},
-numpages = {29},
-keywords = {Large language model agents, tool-calling, data-centric tasks},
-location = {San Jose, CA, USA},
-series = {CAIS '26}
-}
-
 @inproceedings{10.1145/3805712.3809665,
 author = {Wang, Botao and Wu, Lianwei and Guo, Shuhan and Wang, Kang and Wang, Qingyan and Zhang, Tingran and Liu, Jiapeng and Khan, Hikmat Ullah},
 title = {HCPRA: A Hierarchical Cognition–Perception–Reasoning Agent Framework for Emotion-Cause Pair Extraction in Conversations},
@@ -4874,6 +4856,24 @@ numpages = {11},
 keywords = {sentiment analysis, llm, agent, emotion-cause pair extraction in conversations, natural language processing},
 location = {Melbourne, VIC, Australia},
 series = {SIGIR '26}
+}
+
+@inproceedings{10.1145/3786335.3813129,
+author = {Otani, Naoki and Bhutani, Nikita and Kim, Hannah and Zhang, Dan and Hruschka, Estevam},
+title = {Do Agents Need to Plan Step-by-Step? Rethinking Planning Horizon in Data-Centric Tool Calling},
+year = {2026},
+isbn = {9798400724152},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3786335.3813129},
+doi = {10.1145/3786335.3813129},
+abstract = {Explicit planning is a critical capability for LLM-based agents solving complex data-centric tasks, which require precise tool calling over external data sources. Existing strategies fall into two paradigms based on planning horizon: (1) full-horizon (FH), which generates a complete plan before execution, and (2) single-step horizon (SH), which interleaves each action (tool call) with incremental reasoning and observation. While step-by-step execution is a common default under the assumption that eager execution monitoring is necessary for adaptability, we revisit this assumption for well-defined data-centric tasks. Our controlled empirical study isolates planning horizon as the key architectural feature and systematically analyzes the effects of topological complexity and tool robustness on both paradigms. Our experiments across Knowledge Base Question Answering and Multi-hop QA show that FH planning with lazy replanning achieves accuracy parity with SH across varying depths, breadths, and robustness levels, while using 2–3 {\texttimes} fewer tokens. These findings suggest that for well-defined data-centric tasks, eager step-wise monitoring is often unnecessary, and full-horizon planning with on-demand replanning can offer a more efficient default.},
+booktitle = {Proceedings of the ACM Conference on AI and Agentic Systems},
+pages = {375–403},
+numpages = {29},
+keywords = {Large language model agents, tool-calling, data-centric tasks},
+location = {San Jose, CA, USA},
+series = {CAIS '26}
 }
 
 @inproceedings{10.1145/3833514.3833518,
@@ -5363,7 +5363,7 @@ isbn = {9798400723179},
 publisher = {International Foundation for Autonomous Agents and Multiagent Systems},
 address = {Richland, SC},
 url = {https://doi.org/10.65109/LDPF7116},
-doi = {10.65109/LDPF7116},
+doi = {10.65109/ldpf7116},
 abstract = {An intelligent agent should be able to disobey the norms of its environment. We define disobedience as an act of intentional norm violation and we postulate the distinctions among four types of disobedience: direct violation, justified exception, civil disobedience, and trolling. Each type requires a distinct monitoring workflow: direct violations are sanctioned, exceptions are waived, civil disobeience is sanctioned but also logged as a reform signal, and trolls are sanctioned but excluded from reform processes. To capture this, we formalize a compliance management architecture that separates monitoring of observable behaviour, assessment of disobedience type, and dispatching to the appropriate enforcement workflow. This separation clarifies the dual perspective: agents use reason- based practical reasoning to decide whether to obey or disobey, while the governance framework processes observable outcomes and routes them into differentiated institutional responses.},
 booktitle = {Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems},
 pages = {2438–2446},
@@ -5391,6 +5391,23 @@ location = {Guangzhou, China},
 series = {RAM '26}
 }
 
+@inproceedings{10.1145/3770743.3803988,
+author = {Fu, Rongliang and Liu, Yi and Xu, Qiang and Ho, Tsung-Yi},
+title = {MappingEvolve: LLM-Driven Code Evolution for Technology Mapping},
+year = {2026},
+isbn = {9798400722547},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3770743.3803988},
+doi = {10.1145/3770743.3803988},
+abstract = {Technology mapping is a critical yet challenging stage in logic synthesis. While Large Language Models (LLMs) have been applied to generate optimization scripts, their potential for core algorithm enhancement remains untapped. We introduce MappingEvolve, an open-source framework that pioneers the use of LLMs to directly evolve technology mapping code. Our method abstracts the mapping process into distinct optimization operators and employs a hierarchical agent-based architecture, comprising a Planner, Evolver, and Evaluator, to guide the evolutionary search. This structured approach enables strategic and effective code modifications. Experiments show our method significantly outperforms direct evolution and strong baselines, achieving 10.04% area reduction versus ABC and 7.93% versus mockturtle, with 46.6%-96.0% Soverall improvement on EPFL benchmarks, while explicitly navigating the area-delay trade-off. Our code and data are available at https://github.com/Flians/MappingEvolve.},
+booktitle = {Proceedings of the 63rd ACM/IEEE Design Automation Conference},
+articleno = {380},
+numpages = {7},
+location = {Long Beach, CA, USA},
+series = {DAC '26}
+}
+
 @inproceedings{10.1145/3793828.3793846,
 author = {Valdeolmillos, Diego and Andres, Javier Gonzalo and Campos, Victor Martin and Alonso, Ricardo S.},
 title = {Policy-Driven Privacy Pipelines for C-ITS V2X Messages in Data Spaces},
@@ -5407,23 +5424,6 @@ numpages = {9},
 keywords = {Data Spaces, C-ITS, V2X messages, CAM, DENM, CPM, GDPR, location privacy, data apps},
 location = {Virtual Event, Spain},
 series = {NOUS '26}
-}
-
-@inproceedings{10.1145/3770743.3803988,
-author = {Fu, Rongliang and Liu, Yi and Xu, Qiang and Ho, Tsung-Yi},
-title = {MappingEvolve: LLM-Driven Code Evolution for Technology Mapping},
-year = {2026},
-isbn = {9798400722547},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3770743.3803988},
-doi = {10.1145/3770743.3803988},
-abstract = {Technology mapping is a critical yet challenging stage in logic synthesis. While Large Language Models (LLMs) have been applied to generate optimization scripts, their potential for core algorithm enhancement remains untapped. We introduce MappingEvolve, an open-source framework that pioneers the use of LLMs to directly evolve technology mapping code. Our method abstracts the mapping process into distinct optimization operators and employs a hierarchical agent-based architecture, comprising a Planner, Evolver, and Evaluator, to guide the evolutionary search. This structured approach enables strategic and effective code modifications. Experiments show our method significantly outperforms direct evolution and strong baselines, achieving 10.04% area reduction versus ABC and 7.93% versus mockturtle, with 46.6%-96.0% Soverall improvement on EPFL benchmarks, while explicitly navigating the area-delay trade-off. Our code and data are available at https://github.com/Flians/MappingEvolve.},
-booktitle = {Proceedings of the 63rd ACM/IEEE Design Automation Conference},
-articleno = {380},
-numpages = {7},
-location = {Long Beach, CA, USA},
-series = {DAC '26}
 }
 
 @inproceedings{10.1145/3803730.3803749,
@@ -6245,85 +6245,5 @@ numpages = {6},
 keywords = {Legged Robot, Actuator, QDD Actuator, Optimal Design, Optimization},
 location = {Jodhpur, India},
 series = {AIR '25}
-}
-
-@article{10.1145/3815423,
-author = {Herron, Emily and Lama, Vanessa and Bouknight, Sedrick and Ghosal, Tirthankar},
-title = {From Rules to Reasoning: A Survey of Large Language Model-Based Approaches to Scientific Hypothesis and Idea Generation},
-year = {2026},
-issue_date = {October 2026},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-volume = {58},
-number = {13},
-issn = {0360-0300},
-url = {https://doi.org/10.1145/3815423},
-doi = {10.1145/3815423},
-abstract = {Scientific hypothesis generation represents a fundamental challenge in contemporary research due to exponentially expanding literature volumes and increasing disciplinary specialization. Large language models (LLMs) have emerged as transformative tools for automated scientific discovery, moving beyond traditional rule-based and literature-mining approaches. Four paradigmatic approaches define current LLM-driven hypothesis generation: direct prompting and fine-tuning methods, knowledge-enhanced frameworks integrating retrieval-augmented generation (RAG), multi-agent collaborative systems simulating research teams, and reasoning-focused approaches implementing cognitive architectures. Domain-specific applications demonstrate statistical equivalence to human expert performance in social psychology, experimental validation in biomedical research, and near-expert quality in astronomy. Evaluation methodologies encompass human expert assessment, LLM-as-judge frameworks, and comprehensive benchmarking systems. Technical challenges include hallucination management, knowledge integration limitations, and balancing novelty with feasibility. Future directions emphasize hybrid neural-symbolic architectures and sophisticated human-AI collaboration models for responsible scientific discovery acceleration.},
-journal = {ACM Comput. Surv.},
-month = jun,
-articleno = {346},
-numpages = {36},
-keywords = {Large language models (LLMs), scientific hypothesis generation, automated scientific discovery, Research Ideation, computational scientific reasoning, AI-driven discovery, scientific creativity, hypothesis formation}
-}
-
-@article{10.1145/3821566,
-author = {Molinari, Gianni and Ciravegna, Fabio},
-title = {Towards Pervasive Distributed Agentic Generative AI–A State of The Art},
-year = {2026},
-issue_date = {October 2026},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-volume = {58},
-number = {14},
-issn = {0360-0300},
-url = {https://doi.org/10.1145/3821566},
-doi = {10.1145/3821566},
-abstract = {The rapid advancement of intelligent agents and Large Language Models (LLMs) is reshaping the computing field. Their ability to perceive, reason, and act through natural language understanding enables autonomous problem-solving in heterogeneousenvironments, including the management of sensors, devices, and data. This survey outlines the architectural components of LLM agents (profiling, memory, planning, and action) and examines their deployment and evaluation across various scenarios. Then it reviews computational advancements (cloud to edge) in pervasive computing , the ubiquitous embedding of interconnected sensors and devices into the physical world, and how AI is moving in this field. It highlights state-of-the-art agent deployment strategies and applications, including local and distributed execution on resource-constrained devices. This survey identifies key challenges of these agents in pervasive computing such as architectural, energetic and privacy limitations. It finally proposes what we called “Agent as a Tool”, a conceptual framework for pervasive agentic AI, emphasizing context awareness, modularity, security, efficiency and effectiveness.},
-journal = {ACM Comput. Surv.},
-month = jul,
-articleno = {362},
-numpages = {38},
-keywords = {Pervasive computing, LLM agent, edge, cloud, SLM, RLM}
-}
-
-@article{10.1145/3843765,
-author = {Guo, Shasha and Pang, Liang and Zhang, Jing and Li, Cuiping and Chen, Hong},
-title = {A Review of Neural Question Generation: Approaches, Challenges, and Future Directions},
-year = {2026},
-issue_date = {January 2027},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-volume = {59},
-number = {1},
-issn = {0360-0300},
-url = {https://doi.org/10.1145/3843765},
-doi = {10.1145/3843765},
-abstract = {The goal of question generation is to automatically produce relevant and meaningful questions from diverse inputs such as knowledge bases, natural language texts, and images. With the rapid advancement of neural architectures, neural question generation (NQG) has attracted growing attention across both academia and industry. In this survey, we provide a comprehensive review of developments in NQG, spanning traditional neural approaches to the latest paradigms driven by large language models (LLMs) and multimodal large language models (MLLMs). We begin by outlining the fundamental components of NQG, including its problem formulation, benchmark datasets, evaluation metrics, and representative applications. Next, we categorize existing methods into three main types: structured NQG, which relies on structured data sources; unstructured NQG, which handles loosely structured inputs such as texts or images; and hybrid NQG, which integrates multiple modalities. For each category, we review representative neural models and synthesize the problems addressed by successive generations of methods, their remaining limitations, and the motivations behind major methodological transitions. Furthermore, we trace the progression of NQG from supervised neural approaches and pre-trained models to prompting, retrieval-augmented generation, reinforcement learning, and emerging tool-augmented and agent-based paradigms. We also discuss how recent LLMs and MLLMs have enabled more contextually aligned, knowledge-grounded, and reasoning-enhanced question generation, together with emerging concerns such as hallucination, bias, and evaluation reliability. Finally, we outline open challenges and emerging research trends, offering a forward-looking perspective on the evolution of NQG. This survey presents a meticulously curated compilation of related papers, datasets, and code,1 serving as a comprehensive resource for anyone studying NQG.},
-journal = {ACM Comput. Surv.},
-month = oct,
-articleno = {5},
-numpages = {37},
-keywords = {Structured neural question generation, unstructured neural question generation, hybrid neural question generation}
-}
-
-@article{10.1145/3793671,
-author = {Guan, Shengyue and Wang, Jindong and Bian, Jiang and Zhu, Bin and Lou, Jian-Guang and Xiong, Haoyi},
-title = {Evaluating LLM-based Agents for Multi-turn Conversations: A Survey},
-year = {2026},
-issue_date = {August 2026},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-volume = {17},
-number = {4},
-issn = {2157-6904},
-url = {https://doi.org/10.1145/3793671},
-doi = {10.1145/3793671},
-abstract = {This survey examines evaluation methods for large language model (LLM)-based agents in multi-turn conversational settings. Using a PRISMA-inspired framework, we systematically reviewed nearly 250 scholarly sources, capturing the state-of-the-art from various venues of publication, and establishing a solid foundation for our analysis. Our study offers a structured approach by developing two interrelated taxonomy systems: one that defines what to evaluate and another that explains how to evaluate. The first taxonomy identifies key components of LLM-based agents for multi-turn conversations and their evaluation dimensions, including task completion, response quality, user experience, memory and context retention, as well as planning and tool integration. These components ensure that the performance of conversational agents is assessed in a holistic and meaningful manner. The second taxonomy system focuses on the evaluation methodologies. It categorizes approaches into annotation-based evaluations, automated metrics, hybrid strategies that combine human assessments with quantitative measures, and self-judging methods utilizing LLMs. This framework not only captures traditional metrics derived from language understanding, such as BLEU and ROUGE scores, but also incorporates advanced techniques that reflect the dynamic, interactive nature of multi-turn dialogues. Together, these frameworks summarize the current status quo, expose limitations in traditional practices, and provide a structured blueprint for improvement. Based on the summarization of existing studies, we identify several challenges and propose future directions, including the development of scalable, real-time evaluation pipelines, enhanced privacy-preserving mechanisms, and robust metrics that capture dynamic multi-turn interactions. Our contributions bridge historical insights with modern practices, paving the way for next-generation, reliably evaluated conversational AI systems and offering a comprehensive guide for researchers and practitioners.},
-journal = {ACM Trans. Intell. Syst. Technol.},
-month = apr,
-articleno = {85},
-numpages = {40},
-keywords = {large language models, agent, multi-turn conversation system, task-oriented dialogue systems, open-domain dialogue systems, evaluation}
 }
 
