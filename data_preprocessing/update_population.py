@@ -16,18 +16,26 @@ Inputs (data/raw/<folder>/):
   population_b_*         -> population B search (all years)
   (.csv from IEEE / Scopus / Semantic Scholar, .bib from ACM)
 
-Outputs (data/clean/<folder>/):
-  current_population.csv   old population + A update + B (DOI-unique)
-  population_a_update.csv  A rows (year >= 2025) whose DOI is NOT in the old population
-  population_b.csv         B rows, deduplicated by DOI within B
-  new_entries.csv          rows of current_population not in the old population (+ population, year)
+Outputs (data/clean/<--out or folder>/, refused if the folder already has files):
+  current_population.csv   old population + A update + B (+ population, also_in, null_doi)
+  population_a_update.csv  A rows (year >= 2025) not in the old population (+ null_doi)
+  population_b.csv         all B rows, deduplicated within B (+ also_in, null_doi)
+  new_entries.csv          rows of current_population not in the old population (+ population, year, also_in, null_doi)
   population_update_log.txt
 
-Overlap between the new search and the old population is NOT a duplicate removal: those rows
+Overlap between the A update and the old population is NOT a duplicate removal: those rows
 are simply not added again (old 2025 entries would otherwise flag as duplicates).
 
+Null DOIs: a missing DOI is not an exclusion criterion, so null-DOI rows are kept and
+deduplicated by normalised title (norm_title). A: against the old population (all rows, incl. its
+own null-DOI rows, which stay as they are) and the A rows with a DOI. B: against the B rows with a DOI.
+
+B overlap: B rows that are also in the old population or the A update are kept in B (they still
+need screening against the B criteria) and flagged in also_in (DOI match, or title match for null DOI).
+The same record may therefore appear in A and in B in current_population.csv.
+
 Usage:
-  python update_population.py extraction-17-10-26 --old ../population_11_10_26.csv --orig-raw extraction-26-11-25
+  python update_population.py extraction-17-10-26 --old ../population_11_10_26.csv --orig-raw extraction-26-11-25 --out extraction-17-10-26-v2
 """
 
 import argparse
@@ -130,6 +138,23 @@ def dedupe(rows):
             seen.add(r["DOI"])
             kept.append(r)
     return kept, {d: n for d, n in occ.items() if n > 1}, removed
+
+
+def keep_null_doi(null_rows, known_titles):
+    """Null-DOI rows are kept (a missing DOI is not an exclusion criterion), deduplicated by
+    normalised title: first row per title, dropped when the title is in known_titles
+    (records already in the population / with a DOI). Returns (kept, dropped_dup, dropped_known)."""
+    seen, kept, dup, known = set(), [], [], []
+    for r in null_rows:
+        t = norm_title(r["Document title"])
+        if t and t in known_titles:
+            known.append(r)
+        elif t and t in seen:
+            dup.append(r)
+        else:
+            seen.add(t)
+            kept.append(r)
+    return kept, dup, known
 
 
 def src_counts(rows):
@@ -301,14 +326,20 @@ def a_vs_original(orig_dir: Path, raw_dir: Path, old_df, old_set, a_raw, a_ok, a
     return L
 
 
-def update_population(folder: str, old_path: Path, orig_raw: str = None, orig_date: str = "2025-11-26"):
+def update_population(folder: str, old_path: Path, orig_raw: str = None, orig_date: str = "2025-11-26",
+                      out: str = None):
     raw_dir = DATA_RAW_DIR / folder
-    out_dir = DATA_CLEAN_DIR / folder
+    out_dir = DATA_CLEAN_DIR / (out or folder)
     if not raw_dir.is_dir():
         raise SystemExit(f"Folder not found: {raw_dir}")
+    if out_dir.exists() and any(out_dir.iterdir()):
+        raise SystemExit(f"Output folder already exists and is not empty, refusing to overwrite: {out_dir}\n"
+                         f"Pass a new --out name.")
 
-    # .bib -> *_bib_converted.csv, exactly as clean_data does (only for the update folder)
-    convert_bib_to_csvs(folder)
+    # .bib -> *_bib_converted.csv, exactly as clean_data does (only for the update folder).
+    # Skipped when every .bib already has its converted csv, so existing raw files are not rewritten.
+    if any(not p.with_name(p.stem + "_bib_converted.csv").exists() for p in raw_dir.glob("*.bib")):
+        convert_bib_to_csvs(folder)
 
     # ---- old population ----
     old_df = read_csv_flexible(old_path)
@@ -332,29 +363,53 @@ def update_population(folder: str, old_path: Path, orig_raw: str = None, orig_da
     a_update_new = [r for r in a_update if r["year"] and r["year"] > 2025]
     a_set = {r["DOI"] for r in a_update}
 
+    # A null-DOI rows: kept, deduplicated by normalised title against the old population (all rows,
+    # incl. its 24 null-DOI rows, which stay as they are) and against the A rows with a DOI.
+    old_titles = {norm_title(r["Document title"]) for r in old_rows} - {""}
+    a_null_kept, a_null_dup, a_null_known = keep_null_doi(
+        a_year_null, old_titles | {norm_title(r["Document title"]) for r in a_year})
+    a_all = [dict(r, null_doi=False) for r in a_update] + [dict(r, null_doi=True) for r in a_null_kept]
+    a_titles = {norm_title(r["Document title"]) for r in a_year + a_null_kept} - {""}
+
     # ---- group B ----
     b_raw, b_files = load_group(raw_dir, "population_b")
     b_ok, b_null = split_null(b_raw)
     b_dedup, b_dups, b_removed = dedupe(b_ok)
-    b_in_old = [r for r in b_dedup if r["DOI"] in old_set]
-    b_in_a = [r for r in b_dedup if r["DOI"] in a_set]
-    b_added = [r for r in b_dedup if r["DOI"] not in old_set and r["DOI"] not in a_set]
+    # B null-DOI rows: kept, deduplicated by normalised title within B (against B rows with a DOI)
+    b_null_kept, b_null_dup, b_null_known = keep_null_doi(
+        b_null, {norm_title(r["Document title"]) for r in b_ok})
+    # Overlap with old / A is only flagged (also_in); B rows are kept in B regardless
+    for r in b_dedup:
+        r["also_in"] = "old" if r["DOI"] in old_set else ("A" if r["DOI"] in a_set else "")
+        r["null_doi"] = False
+    for r in b_null_kept:
+        t = norm_title(r["Document title"])
+        r["also_in"] = "old" if t in old_titles else ("A" if t in a_titles else "")
+        r["null_doi"] = True
+    b_all = b_dedup + b_null_kept
+    b_in_old = [r for r in b_dedup if r["also_in"] == "old"]
+    b_in_a = [r for r in b_dedup if r["also_in"] == "A"]
+    b_null_in_old = [r for r in b_null_kept if r["also_in"] == "old"]
+    b_null_in_a = [r for r in b_null_kept if r["also_in"] == "A"]
+    b_new_only = [r for r in b_all if not r["also_in"]]
 
     # ---- current population ----
-    current = [dict(r, population="old") for r in old_rows]  # old kept as-is (incl. its own dups/nulls)
-    current += [dict(r, population="A") for r in a_update]
-    current += [dict(r, population="B") for r in b_added]
-    new_dois = [r["DOI"] for r in current if r["population"] != "old"]
-    assert len(new_dois) == len(set(new_dois)), "duplicate DOIs among newly added rows"
+    current = [dict(r, population="old", also_in="", null_doi=k == "")  # old kept as-is (incl. its own dups/nulls)
+               for r, k in zip(old_rows, old_keys)]
+    current += [dict(r, population="A", also_in="") for r in a_all]
+    current += [dict(r, population="B") for r in b_all]
     new_entries = [r for r in current if r["population"] != "old"]
-    assert not ({r["DOI"] for r in new_entries} & old_set)
-    assert len(current) == len(old_rows) + len(new_entries)
+    for pop in ("A", "B"):  # DOI-unique within each population; the same DOI may be in A and B
+        d = [r["DOI"] for r in new_entries if r["population"] == pop and r["DOI"]]
+        assert len(d) == len(set(d)), f"duplicate DOIs within new population {pop}"
+    assert not ({r["DOI"] for r in new_entries if r["population"] == "A"} & old_set)
+    assert len(current) == len(old_rows) + len(a_all) + len(b_all)
 
     # ---- write csvs ----
-    write_csv(out_dir / "current_population.csv", current, COLS)
-    write_csv(out_dir / "population_a_update.csv", a_update, COLS)
-    write_csv(out_dir / "population_b.csv", b_dedup, COLS)
-    write_csv(out_dir / "new_entries.csv", new_entries, COLS + ["population", "year"])
+    write_csv(out_dir / "current_population.csv", current, COLS + ["population", "also_in", "null_doi"])
+    write_csv(out_dir / "population_a_update.csv", a_all, COLS + ["null_doi"])
+    write_csv(out_dir / "population_b.csv", b_all, COLS + ["also_in", "null_doi"])
+    write_csv(out_dir / "new_entries.csv", new_entries, COLS + ["population", "year", "also_in", "null_doi"])
 
     # ---- log ----
     def miss(rows, key):
@@ -384,33 +439,50 @@ def update_population(folder: str, old_path: Path, orig_raw: str = None, orig_da
          f"  added to population A (not in old):                  {len(a_update)}",
          f"Missing 2025 entries added (2025, not in old):         {len(a_update_2025)}",
          f"New entries added for >=2025 total:                    {len(a_update)}  (2025: {len(a_update_2025)}, >2025: {len(a_update_new)})",
+         f"Null-DOI rows (year>={MIN_YEAR}) kept, dedup by normalised title: {len(a_null_kept)}",
+         f"  dropped: title already in old population or A with DOI: {len(a_null_known)}",
+         f"  dropped: duplicate title among A null-DOI rows:      {len(a_null_dup)}",
+         f"Population A update rows (population_a_update.csv):    {len(a_all)}  (with DOI: {len(a_update)}, null DOI: {len(a_null_kept)})",
          "",
          "POPULATION B",
          f"Raw rows (all B files):                                {len(b_raw)}",
          f"Missing/null DOIs:                                     {len(b_null)}",
          f"Duplicate removals by DOI within B:                    {len(b_removed)}  ({len(b_dups)} DOI values)",
-         f"Unique B rows (population_b.csv):                      {len(b_dedup)}",
-         f"  already in old population:                           {len(b_in_old)}",
-         f"  already in A update:                                 {len(b_in_a)}",
-         f"  added to current population (new):                   {len(b_added)}",
+         f"Unique B rows with DOI:                                {len(b_dedup)}",
+         f"Null-DOI rows kept, dedup by normalised title:         {len(b_null_kept)}",
+         f"  dropped: title already in B with DOI:                {len(b_null_known)}",
+         f"  dropped: duplicate title among B null-DOI rows:      {len(b_null_dup)}",
+         f"Population B rows (population_b.csv):                  {len(b_all)}  (with DOI: {len(b_dedup)}, null DOI: {len(b_null_kept)})",
+         f"  also in old population (kept in B, also_in=old):     {len(b_in_old) + len(b_null_in_old)}  (DOI: {len(b_in_old)}, title: {len(b_null_in_old)})",
+         f"  also in A update (kept in B, also_in=A):             {len(b_in_a) + len(b_null_in_a)}  (DOI: {len(b_in_a)}, title: {len(b_null_in_a)})",
+         f"  only in B:                                           {len(b_new_only)}",
          "",
          "NEW ENTRIES BY ORIGIN",
-         f"A: {len(a_update)}   B: {len(b_added)}",
+         f"A: {len(a_all)}   B: {len(b_all)}   (B rows also in old/A are kept; screen them against the B criteria)",
          "",
          "EXTRA CHECKS",
          f"Old population null DOIs: {old_null}; internal duplicate DOIs: {len(old_internal_dups)} (old rows kept as-is in current_population)",
-         f"A rows missing title/abstract: {miss(a_update,'Document title')}/{miss(a_update,'Abstract')}",
-         f"B rows missing title/abstract: {miss(b_dedup,'Document title')}/{miss(b_dedup,'Abstract')}",
+         f"A rows missing title/abstract: {miss(a_all,'Document title')}/{miss(a_all,'Abstract')}",
+         f"B rows missing title/abstract: {miss(b_all,'Document title')}/{miss(b_all,'Abstract')}",
          f"A raw rows per file: {a_files}", f"B raw rows per file: {b_files}",
-         f"A rows added per source (first-seen): {src_counts(a_update)}",
-         f"B rows added per source (first-seen): {src_counts(b_added)}",
-         f"A update by year: {dict(sorted(Counter(r['year'] for r in a_update).items(), key=str))}",
+         f"A rows added per source (first-seen): {src_counts(a_all)}",
+         f"  of which null DOI: {src_counts(a_null_kept)}",
+         f"B rows per source (first-seen): {src_counts(b_all)}",
+         f"  of which null DOI: {src_counts(b_null_kept)}",
+         f"A update by year: {dict(sorted(Counter(r['year'] for r in a_all).items(), key=str))}",
          ] + (a_vs_original(DATA_RAW_DIR / orig_raw, raw_dir, old_df, old_set, a_raw, a_ok, a_null, a_year,
                             a_dedup, a_in_old, a_update, datetime.strptime(orig_date, "%Y-%m-%d"))
               if orig_raw else []) + [
          "",
          "DETAILS",
          "A: missing DOIs (all years; year shown):"] + null_list(a_null) + [
+         "", "A: null-DOI rows NOT kept (title already in old population / A with DOI, or repeated):"] + null_list(
+             a_null_known + a_null_dup) + [
+         "", "B: null-DOI rows NOT kept (title already in B with DOI, or repeated):"] + null_list(
+             b_null_known + b_null_dup) + [
+         "", "B: rows also in old population / A update (kept in B):"] + [
+         f"- [{r['also_in']}] [{r['source']}] {r['DOI'] or '(null DOI)'}  {r['Document title'][:90]}"
+         for r in b_all if r["also_in"]] + [
          "", f"A: rows dropped by year filter ({len(a_year_drop)}):"] + [
          f"- [{r['source']}] ({r['year']}) {r['DOI']}" for r in a_year_drop] + [
          "", "A: duplicate DOI values removed within A (occurrences):"] + doi_list(a_dups) + [
@@ -429,8 +501,10 @@ def main():
     ap.add_argument("--orig-raw", help="Subfolder in data/raw/ with the original population A export, "
                                        "e.g. extraction-26-11-25 (enables per-db breakdown and checks)")
     ap.add_argument("--orig-date", default="2025-11-26", help="Date of the original search (YYYY-MM-DD)")
+    ap.add_argument("--out", help="Output subfolder in data/clean/ (default: same name as folder). "
+                                  "Must not exist yet or be empty; existing outputs are never overwritten.")
     args = ap.parse_args()
-    update_population(args.folder, args.old, args.orig_raw, args.orig_date)
+    update_population(args.folder, args.old, args.orig_raw, args.orig_date, args.out)
 
 
 if __name__ == "__main__":
