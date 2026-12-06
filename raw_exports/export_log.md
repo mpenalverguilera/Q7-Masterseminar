@@ -15,6 +15,7 @@ Dates are written DD-MM-YY (e.g. 26-11-25 = 26 Nov 2025).
 | 3 | Update: 2025 catch-up + 2026 (original types) | A | 15-11-26 | IEEE, Scopus, ACM | 1,028 + 185 + 468 = 1,681 | `population_a_update_15-11-26/` |
 | 4 | Full search | B | 15-11-26 | Scopus, ACM, IEEE (8 runs), Semantic Scholar | 112 + 29 + 19 + 595 = 755 | `population_b_15-11-26/` |
 | 5 | IEEE plural fix (count check; outcome pending supervisor) | A | 06-12-26 | IEEE | 994 + 811 = 1,805 (154 plural-only on the search date) | `population_a_plurals_fix/` |
+| 6 | IEEE "reinforcement learning" fix (block B) | B | 06-12-26 | IEEE (9 runs) | 20 (0 new records) | `population_b_ieee_rl_fix/` |
 
 ---
 
@@ -397,3 +398,91 @@ which accepts plurals: 994/994, 811/811).
   so 151 would be new to screen.
 - Not part of this round: 137 records match the original string but were added after the cut-off (133 of them 2026).
   That is database growth since the search, not a plural effect.
+
+---
+
+## 7. Population B: IEEE "reinforcement learning" fix round (06-12-26)
+
+Supervisor, mail of 26-11-26: the IEEE block B carries 3 of the 11 terms for the learned component.
+"reinforcement learning" still fits within the 25-term limit, and in the Scopus export 10 of the 112 abstracts match
+block B only through it (checked: 10). It is added to block B, the 9 IEEE runs of section 4 are run again, and what
+comes in is logged as a fix round. Filters as in section 4: year 2020-, Conferences, Journals, Early Access Articles;
+books discarded. Search date 06-12-26.
+
+**Block B**
+```
+B:  "Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning"
+```
+Blocks A1-A3 and C1-C3 are unchanged (section 4). Terms per run: 25 (runs 1, 4, 7) or 24 (the others);
+wildcards 7 or 8.
+
+**Runs**
+
+| Run | Blocks | Raw | Types and years in the raw result | Exported | File | Compared with section 4 |
+|---|---|---:|---|---:|---|---|
+| 1 | A1 · B · C1 | 2 | 2 Conferences (2023-2026) | 2 | `population_b_ieee_run1.csv` | same records |
+| 2 | A1 · B · C2 | 3 | 3 Conferences (2011-2026; 1 before 2020) | 2 | `population_b_ieee_run2.csv` | +1 record (see below) |
+| 3 | A1 · B · C3 | 4 | 3 Conferences, 1 Book (2011-2026) | 2 | `population_b_ieee_run3.csv` | same records |
+| 4 | A2 · B · C1 | 5 | 4 Conferences, 1 Journal (2023-2026) | 5 | `population_b_ieee_run4.csv` | same records |
+| 5 | A2 · B · C2 | 1 | 1 Conference (2026) | 1 | `population_b_ieee_run5.csv` | same records |
+| 6 | A2 · B · C3 | 4 | 3 Conferences, 1 Book (2002-2026) | 1 | `population_b_ieee_run6.csv` | same records |
+| 7 | A3 · B · C1 | 6 | 6 Conferences (2006-2026) | 5 | `population_b_ieee_run7.csv` | same records |
+| 8 | A3 · B · C2 | 2 | 2 Conferences (2026) | 2 | `population_b_ieee_run8.csv` | same records |
+| 9 | A3 · B · C3 | 1 | 1 Book | 0 | (no file) | same |
+| | | **28** | | **20** | | |
+
+The files are the exports as downloaded (renamed in the order they were retrieved).
+
+<details><summary>Run strings as typed</summary>
+
+Run 1
+```
+("Abstract":"GUI agent*" OR "Abstract":"web environment*" OR "Abstract":"computer-using agent*" OR "Abstract":"UI agent*" OR "Abstract":"software bot*" OR "Abstract":"web automation" OR "Abstract":"robotic process automation" OR "Abstract":"workflow automation" OR "Abstract":OSWorld OR "Abstract":AndroidWorld) AND ("Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning") AND ("Abstract":"formal method*" OR "Abstract":"state machine*" OR "Abstract":symbolic OR "Abstract":PDDL OR "Abstract":"AI planning" OR "Abstract":HTN OR "Abstract":"temporal logic" OR "Abstract":verifier OR "Abstract":"finite-state" OR "Abstract":"Monte Carlo tree search" OR "Abstract":"look-ahead")
+```
+Run 2
+```
+("Abstract":"GUI agent*" OR "Abstract":"web environment*" OR "Abstract":"computer-using agent*" OR "Abstract":"UI agent*" OR "Abstract":"software bot*" OR "Abstract":"web automation" OR "Abstract":"robotic process automation" OR "Abstract":"workflow automation" OR "Abstract":OSWorld OR "Abstract":AndroidWorld) AND ("Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning") AND ("Abstract":"runtime monitor*" OR "Abstract":"transition system*" OR "Abstract":"neuro-symbolic" OR "Abstract":"classical planning" OR "Abstract":"planning domain" OR "Abstract":"formal verification" OR "Abstract":"runtime verification" OR "Abstract":"belief-desire-intention" OR "Abstract":"transition graph" OR "Abstract":MCTS)
+```
+Run 3
+```
+("Abstract":"GUI agent*" OR "Abstract":"web environment*" OR "Abstract":"computer-using agent*" OR "Abstract":"UI agent*" OR "Abstract":"software bot*" OR "Abstract":"web automation" OR "Abstract":"robotic process automation" OR "Abstract":"workflow automation" OR "Abstract":OSWorld OR "Abstract":AndroidWorld) AND ("Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning") AND ("Abstract":"cognitive architecture*" OR "Abstract":"world model*" OR "Abstract":neurosymbolic OR "Abstract":"automated planning" OR "Abstract":"hierarchical task network" OR "Abstract":"model checking" OR "Abstract":"plan verification" OR "Abstract":BDI OR "Abstract":"tree search" OR "Abstract":lookahead)
+```
+Run 4
+```
+(("Abstract":"graphical user interface*" OR "Abstract":"computer-use agent*" OR "Abstract":"desktop agent*" OR "Abstract":"app agent*" OR "Abstract":"GUI automation" OR "Abstract":"web navigation" OR "Abstract":RPA OR "Abstract":WebArena OR "Abstract":Mind2Web OR "Abstract":"Windows Agent Arena") AND ("Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning") AND ("Abstract":"formal method*" OR "Abstract":"state machine*" OR "Abstract":symbolic OR "Abstract":PDDL OR "Abstract":"AI planning" OR "Abstract":HTN OR "Abstract":"temporal logic" OR "Abstract":verifier OR "Abstract":"finite-state" OR "Abstract":"Monte Carlo tree search" OR "Abstract":"look-ahead"))
+```
+Run 5
+```
+("Abstract":"graphical user interface*" OR "Abstract":"computer-use agent*" OR "Abstract":"desktop agent*" OR "Abstract":"app agent*" OR "Abstract":"GUI automation" OR "Abstract":"web navigation" OR "Abstract":RPA OR "Abstract":WebArena OR "Abstract":Mind2Web OR "Abstract":"Windows Agent Arena") AND ("Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning") AND ("Abstract":"runtime monitor*" OR "Abstract":"transition system*" OR "Abstract":"neuro-symbolic" OR "Abstract":"classical planning" OR "Abstract":"planning domain" OR "Abstract":"formal verification" OR "Abstract":"runtime verification" OR "Abstract":"belief-desire-intention" OR "Abstract":"transition graph" OR "Abstract":MCTS)
+```
+Run 6
+```
+("Abstract":"graphical user interface*" OR "Abstract":"computer-use agent*" OR "Abstract":"desktop agent*" OR "Abstract":"app agent*" OR "Abstract":"GUI automation" OR "Abstract":"web navigation" OR "Abstract":RPA OR "Abstract":WebArena OR "Abstract":Mind2Web OR "Abstract":"Windows Agent Arena") AND ("Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning") AND ("Abstract":"cognitive architecture*" OR "Abstract":"world model*" OR "Abstract":neurosymbolic OR "Abstract":"automated planning" OR "Abstract":"hierarchical task network" OR "Abstract":"model checking" OR "Abstract":"plan verification" OR "Abstract":BDI OR "Abstract":"tree search" OR "Abstract":lookahead)
+```
+Run 7
+```
+("Abstract":"web agent*" OR "Abstract":"computer use agent*" OR "Abstract":"browser agent*" OR "Abstract":"OS agent*" OR "Abstract":"UI automation" OR "Abstract":"GUI navigation" OR "Abstract":"business process automation" OR "Abstract":VisualWebArena OR "Abstract":MiniWoB OR "Abstract":WebShop) AND ("Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning") AND ("Abstract":"formal method*" OR "Abstract":"state machine*" OR "Abstract":symbolic OR "Abstract":PDDL OR "Abstract":"AI planning" OR "Abstract":HTN OR "Abstract":"temporal logic" OR "Abstract":verifier OR "Abstract":"finite-state" OR "Abstract":"Monte Carlo tree search" OR "Abstract":"look-ahead" )
+```
+Run 8
+```
+("Abstract":"web agent*" OR "Abstract":"computer use agent*" OR "Abstract":"browser agent*" OR "Abstract":"OS agent*" OR "Abstract":"UI automation" OR "Abstract":"GUI navigation" OR "Abstract":"business process automation" OR "Abstract":VisualWebArena OR "Abstract":MiniWoB OR "Abstract":WebShop) AND ("Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning") AND ("Abstract":"runtime monitor*" OR "Abstract":"transition system*" OR "Abstract":"neuro-symbolic" OR "Abstract":"classical planning" OR "Abstract":"planning domain" OR "Abstract":"formal verification" OR "Abstract":"runtime verification" OR "Abstract":"belief-desire-intention" OR "Abstract":"transition graph" OR "Abstract":MCTS)
+```
+Run 9
+```
+("Abstract":"web agent*" OR "Abstract":"computer use agent*" OR "Abstract":"browser agent*" OR "Abstract":"OS agent*" OR "Abstract":"UI automation" OR "Abstract":"GUI navigation" OR "Abstract":"business process automation" OR "Abstract":VisualWebArena OR "Abstract":MiniWoB OR "Abstract":WebShop) AND ("Abstract":agent OR "Abstract":LLM OR "Abstract":"language model*" OR "Abstract":"reinforcement learning") AND ("Abstract":"cognitive architecture*" OR "Abstract":"world model*" OR "Abstract":neurosymbolic OR "Abstract":"automated planning" OR "Abstract":"hierarchical task network" OR "Abstract":"model checking" OR "Abstract":"plan verification" OR "Abstract":BDI OR "Abstract":"tree search" OR "Abstract":lookahead)
+```
+</details>
+
+### Result
+
+- The 20 exported rows hold 13 distinct records. 12 are the records of section 4 (compared by DOI, run by run);
+  all are already in population B.
+- One record is not in population B (run 2): *Security Guardrails for AI-Assisted CI/CD Pipeline Automation: An
+  Apache Airflow and AWS Case Study* (10.1109/GAISS66401.2026.11779711). Its abstract has no "reinforcement
+  learning"; it matches the old block B through "LLMs". Added to IEEE Xplore on 16 Nov 2026, the day after the
+  population B search date (15-11-26): database growth, not an effect of the new term. Not added (same cut-off rule
+  as section 6).
+- "reinforcement learning" occurs in one exported abstract (10.1109/ICASSP55912.2026.11460752, runs 5 and 8), which
+  also matches the old block B.
+- **The fix round adds no records.** Population B stays at 652 records to screen; `population_b.csv`, the screening
+  workbook and the 50-record sample are unchanged; `test_set_k_of_n.md` is unchanged (IEEE returns the same records).
