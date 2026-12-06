@@ -1,0 +1,56 @@
+% Journal layout (Elsevier elsarticle).
+% Same content as the seminar report; the text lives in sections/ and is shared
+% with main_lncs.tex. Use the class option "review" for double spacing.
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{hyperref}
+
+\journal{Information and Software Technology}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Long-Horizon Task Planning for Autonomous Agents with Hybrid Architecture: a Systematic Mapping Study}
+
+% Authors, affiliation and e-mail addresses as in the seminar report.
+% To update before submission: affiliations, corresponding author, ORCID
+% (Gidey: 0000-0001-5802-2606).
+\author[tum]{Marc Peñalver Guilera}
+\ead{marc.penalver@estudiantat.upc.edu}
+\author[tum]{Habtom Kahsay Gidey}
+\ead{habtom.gidey@tum.de}
+\author[tum]{Alexander Lenz}
+\ead{alex.lenz@tum.de}
+\author[tum]{Alois Knoll}
+\ead{knoll@tum.de}
+\address[tum]{Technical University of Munich, Munich, Germany}
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\begin{keyword}
+Autonomous Agents \sep Hybrid Architectures \sep Long-Horizon Planning \sep Large Language Models \sep Neuro-symbolic AI
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_methodology}
+\input{sections/03_results}
+\input{sections/04_discussion}
+\input{sections/05_conclusion}
+
+% The seminar report lists all 69 entries of the bibliography, cited or not.
+% Remove \nocite{*} to list only the works cited in the text.
+\nocite{*}
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

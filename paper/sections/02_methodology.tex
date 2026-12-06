@@ -1,0 +1,309 @@
+\section{Research Methodology}
+\label{sec:methodology}
+
+This study follows the guidelines established by Petersen et al. \cite{PETERSEN20151} to provide a reproducible overview of the researched landscape. The protocol aims to ensure descriptive and theoretical validity.
+
+\subsection{Search Strategy}
+
+This search strategy aims to identify relevant literature while managing noise. In order to achieve this, we utilised the PICO framework to define the study scope and derive the initial set of keywords for database--specific search strings.
+
+\subsubsection{PICO Framework.}
+Comparison and Outcomes are not applicable to systematic mapping studies, as the goal is to map existing research rather than reviewing it \cite{PETERSEN20151}. The scope is defined as follows:
+
+\begin{description}
+  \item[Population (P):] Multi--agent systems, RPA systems, Software agents, Cognitive agents, Autonomous agents, LLM agents, Enterprise automation, Business process automation, Workflow automation, Long--horizon tasks, and Task automation.
+  \item[Intervention (I):] Planning challenges, LLM--based planners, CoT (Chain of Thought), Plan--Verify, Prompt engineering, In--context learning, Classical planning, HTN, PDDL, POP, Task decomposition, Goal reasoning, Cognitive/Hybrid architectures (BDI, Deliberative, Reactive), Persistent memory, RL, Self--correction, and Verification.
+  \item[Comparison (C):] Not applicable.
+  \item[Outcomes (O):] Not applicable.
+\end{description}
+
+\subsubsection{Search String Development.}
+The search strings were developed in a iterative process:
+
+\begin{enumerate}
+  \item \textbf{Keyword Extraction:} Terms were extracted directly from the Research Questions and PICO sets.
+  \item \textbf{Synonym Identification:} These terms were expanded with synonyms and grouped into thematic sets.
+  \item \textbf{Refinement:} Combinations of these sets were iteratively refined through test searches to ensure the results were representative while remaining manageable.
+\end{enumerate}
+
+\subsubsection{Data Sources and Search Strings.}
+The search was conducted in IEEE Xplore, Scopus, and the ACM Digital Library, because they index the most relevant and high--impact venues in the field \cite{PETERSEN20151}. The specific strings used for each database are summarised in Table~\ref{tab:search-strings}.
+
+\begin{table}
+  \caption{Search strings and database formats}
+  \label{tab:search-strings}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
+    \hline
+    \textbf{Database} & \textbf{Search String} \\
+    \hline
+    \textbf{IEEE Xplore} & \texttt{("Abstract": "autonomous agent" OR "software agent" OR "multi--agent" OR} \\
+     & \texttt{"bot" OR "agentic" OR "robotic") AND ("Abstract": "plan*") AND} \\
+     & \texttt{("Abstract": "architecture" OR "hybrid" OR "cognitive" OR} \\
+     & \texttt{"neuro--symbolic" OR "neurosymbolic" OR "BDI" OR "belief desire intention")} \\
+    \hline
+    \textbf{Scopus} & \texttt{TITLE--ABS--KEY(("autonomous agent" OR "software agent" OR "multi--agent" OR} \\
+     & \texttt{"agentic" OR "bot" OR "robot*" OR "RPA" OR "robotic process automation")} \\
+     & \texttt{AND ("symbolic* plan*" OR "classic* plan*" OR "symbolic* reason*" OR} \\
+     & \texttt{"classic* reason*") AND ("architecture" OR "hybrid" OR "cognitive" OR} \\
+     & \texttt{"neuro--symbolic" OR "neurosymbolic" OR "BDI" OR "belief desire intention"))} \\
+    \hline
+    \textbf{ACM} & \texttt{(Abstract:("autonomous agent") OR Abstract:("software agent") OR} \\
+     & \texttt{Abstract:("multi--agent") OR Abstract:(agentic) OR Abstract:(bot) OR} \\
+     & \texttt{Abstract:(robot*)) AND (Abstract:(plan*) OR Abstract:(reason*)) AND} \\
+     & \texttt{(Abstract:(architecture) OR Abstract:(hybrid) OR Abstract:(cognitive) OR} \\
+     & \texttt{Abstract:("neuro--symbolic") OR Abstract:(neurosymbolic) OR Abstract:(BDI) OR} \\
+     & \texttt{Abstract:("belief desire intention"))} \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Study Selection}
+
+The study selection process followed a multi--stage filtering pipeline to narrow down the initial search results to the primary studies analysed in this work.
+
+\subsubsection{Selection Criteria.}
+The selection criteria were developed based on the guidelines of Petersen et al. \cite{PETERSEN20151}. The 2020--2025 timeframe was defined after analysing the initial data, which indicated that the volume of research in hybrid long--horizon planning did not emerge until 2020. Table~\ref{tab:selection-criteria} summarises these criteria.
+
+\begin{table}
+  \caption{Inclusion and exclusion criteria}
+  \label{tab:selection-criteria}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{XX}
+    \hline
+    \textbf{Inclusion Criteria} & \textbf{Exclusion Criteria} \\
+    \hline
+    Journals, conference papers, or preprints (this last one only if sampled from a peer--reviewed paper via snowballing) & Editorials, summaries, or keynote abstracts \\
+    Published between 2020 and 2025 & Non--peer--reviewed or gray literature (unless sampled from a peer--reviewed paper via snowballing) \\
+    Focus on hybrid long--horizon planning related to RQs & Not focused on autonomous agent architectures \\
+    Language: English & Language other than English \\
+    Full--text availability & Duplicate studies of the same research \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Selection Process.}
+The search was performed on IEEE Xplore, ACM Digital Library, and Scopus, as they are known for covering most of the software engineering and computing literature. When available, filters were used to narrow results by publication type, language, year, and subject area to enhance relevance. Metadata such as titles, abstracts, and DOIs were exported for automated processing.
+
+\paragraph{Preprocessing and Deduplication.}
+The initial search produced 1,589 documents from IEEE, 212 from Scopus, and 1,045 from ACM. After applying the filters, the numbers decreased to 696 documents from IEEE, 98 from Scopus, and 298 from ACM. A Python script was used to normalise fields and remove duplicates from the combined dataset based on DOI.
+
+\paragraph{Screening and Snowballing.}
+An LM suggested exclusions if the documents were not in English or were not relevant for the topic. This suggestions where based on the title and abstract of the candidates. Finally, the suggestions were manually reviewed by the researchers to ensure reliability. Uncertainties were resolved through collaborative meetings. This stage resulted in 69 papers accepted for full--text screening.
+
+During the full--text reading, 18 papers were discarded. For the first classified papers, those with the highest quality assessment score and highest relevance to the research questions were used to perform snowball sampling. This backward--and--forward sampling identified 15 additional papers. After the full--text evaluation, 5 were discarded, leaving a final set of 61 studies for extraction and classification. All accepted and rejected studies, with explicit reasons for exclusion, are included in the supplementary material for reproducibility. mp
+
+\subsection{Data Extraction and Quality Assessment}
+
+To ensure consistent interpretation across reviewers, a structured data extraction form was developed iteratively.
+
+\subsubsection{Extraction Form Structure.}
+Each included paper was reviewed, and metadata was captured to systematically address the research questions. Ambiguities were resolved during weekly meetings to refine definitions. The extraction form is organised into the following segments:
+
+\begin{itemize}
+  \item \textbf{Metadata:} ID, DOI, and Title.
+  \item \textbf{RQ1 (Trends):} Year, Venue Name, Venue Type, and Research Type.
+  \item \textbf{RQ2 (Context):} Primary Challenges and Target Automation Paradigm.
+  \item \textbf{RQ3 (Mechanisms):} Agent Configuration, MAS Coordination, Neural Planning Mechanism, Symbolic Planning Mechanism, Memory Type, Self--Correction, Compliance Reasoning, and Task Horizon.
+  \item \textbf{Quality Assessment (QA):} Clear Goal, Clear Method, Validity Discussed, Empirical Evidence, Results Reported, and Limitations Acknowledged.
+  \item \textbf{Administrative Fields:} Extraction Notes, Second Review Flag, Snowballed, Selection Decision, and Reason for Exclusion.
+\end{itemize}
+
+\subsubsection{Quality Assessment Strategy.}
+Methodological rigour was evaluated using six quality dimensions adapted from Petersen et al. \cite{PETERSEN20151}. Each study was assigned a binary score (0 for No, 1 for Yes) for each criterion, as detailed in Table~\ref{tab:quality-criteria}.
+
+\begin{table}
+  \caption{Quality assessment criteria and scoring guide}
+  \label{tab:quality-criteria}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{lXX}
+    \hline
+    \textbf{Criterion} & \textbf{Description} & \textbf{Scoring Guide} \\
+    \hline
+    Clear Goal & Assesses whether the study explicitly defines its research aims, goals, or specific RQs. & 1 = Explicitly defined; 0 = Vague or missing. \\
+    \hline
+    Clear Methodology & Explains process (identification, selection, extraction, analysis). & 1 = Explicit/reproducible; 0 = Incomplete/unclear. \\
+    \hline
+    Validity Threats & Identifies/reflects on threats (descriptive, theoretical, etc.). & 1 = Discussed with mitigation; 0 = No discussion. \\
+    \hline
+    Empirical Evidence & Reports data from analysis, case studies, or validation. & 1 = Empirical results present; 0 = Purely conceptual. \\
+    \hline
+    Clear Results & Findings are structured and interpretable. & 1 = Organized (tables/figs); 0 = Poorly structured. \\
+    \hline
+    Limitations & Identifies constraints or areas for improvement. & 1 = Explicitly stated; 0 = No mention. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\paragraph{Scoring and Interpretation.}
+The Total Quality Score is the sum of all six criteria, ranging from 0 to 6. Studies are classified using the following customised categories, inspired by the ones defined in Petersen et at. \cite{PETERSEN20151}:
+\begin{itemize}
+  \item \textbf{High Rigour (6):} Reliable for synthesis and comparison.
+  \item \textbf{Good Rigour (5):} Included with caution.
+  \item \textbf{Limited Rigour (0--4):} Treated as background evidence.
+\end{itemize}
+
+\subsection{Classification Schemes}
+
+The analysis classified the selected studies using both topic--independent and topic--specific schemes.
+
+\subsubsection{Topic--Independent Classification.}
+Each paper was categorised along the following dimensions:
+\begin{itemize}
+  \item Research type: evaluation, validation, solution proposal, philosophical, experience, or opinion.
+  \item Venue type: journal, conference, preprint.
+\end{itemize}
+
+\subsubsection{Topic--Specific Classification.}
+A domain--specific taxonomy was developed following keywording and an open coding process derived from full paper reading. While the detailed mappings for these schemata are provided in the supplementary material, the high--level definitions are as follows:
+
+\paragraph{{RQ2 [Challenges Addressed].}}
+\begin{itemize}
+  \item \textbf{Long--Horizon Failure:} Challenges related to tasks requiring extensive sequences of actions or reasoning \cite{Chalvatzaki2023-ew}. Includes issues with subgoal decomposition and managing agents in continuous state spaces \cite{10.1613/jair.1.13754,Keller2025-pw}.
+  \item \textbf{Computational Performance:} Limitations regarding the efficiency and scalability of the agent \cite{Chang2025-pw}. This includes real-time latency requirements \cite{10.5555/3635637.3662942}, resource constraints in Industry 4.0 settings, and high training/execution costs.
+  \item \textbf{Explainability:} The difficulty an agent has in offering rationales for its actions that humans can understand. It tackles problems like ``hallucinations'' in LMs \cite{Pezzato2023-mm}, ambiguity, and the necessity for transparency, often through neuro-symbolic methods \cite{Gupta2024-kp}.
+  \item \textbf{Safety and Compliance:} Risks associated with task execution in safety-critical environments. Focuses on preventing compliance violations \cite{10.5555/3709347.3744038}, ensuring privacy, and implementing ethical reasoning or conduct governance~\cite{Ganguly2025-vy}.
+  \item \textbf{Brittleness:} This refers to a lack of robustness where systems tend to fail when faced with scenarios outside their training data or predefined rules \cite{Yang2025-op}. It highlights the need to address failures that occur in edge cases or when rigid rules are broken.
+  \item \textbf{Unstructured Environments:} These involve difficulties in functioning within open-world or complex settings that lack a fixed schema. Such environments require semantic understanding, world modelling, and grounding of image schemas \cite{Lorang2025-ot}.
+\end{itemize}
+
+\paragraph{{RQ2 [Automation Paradigms].}}
+\begin{itemize}
+  \item \textbf{Embodied AI / Robotics:} Solutions explicitly designed for agents interacting with a physical or simulated 3D environment \cite{Kamath2024-wl,Okuwobi2025-nk}.
+  \item \textbf{Environment--Agnostic:} Solutions that address the fundamental logic of hybrid planning and reasoning without being tied to a specific environmental context. These architectures aim to solve the general ``flexibility--compliance'' dilemma \cite{Lee2025-wn,Rafanelli2023-sw} by creating a universal framework that could be applied across diverse digital or physical domains.
+  \item \textbf{Knowledge-Intensive BPM (Business Process Management):} Solutions tailored for structured, professional digital environments \cite{Chang2025-rs}. These focus on automating complex administrative, legal, or organisational workflows where strict adherence to high--level business logic, formal knowledge representations, and regulatory compliance is paramount \cite{Sadowski2025-uz}.
+  \item \textbf{Specialised Cognitive Domains:} A grouping of studies focused on niche applications requiring structured output. This includes Task--Oriented Dialogue (conversational reasoning) \cite{Ichida2023-ed}, Narrative Planning (consistent storytelling) \cite{Farrell2025-zp}, Social Event Prediction (modeling human/social dynamics) \cite{Sampath2025-ot}, and Automatic Workflow Generation (translating natural language intent into executable procedural scripts) \cite{10.1145/3701716.3715247}.
+\end{itemize}
+
+\paragraph{{RQ3 [Neural Components].}}
+\begin{itemize}
+  \item \textbf{Foundational Models:} Solutions that leverage large--scale, pre--trained models as general--purpose reasoning engines. In hybrid systems, these components typically act as high--level semantic translators, transforming unstructured natural language instructions or visual scenes into structured symbolic specifications, such as PDDL goals \cite{dagan2023dynamicplanningllm} or LTL constraints \cite{luo2023obtaining}).
+  \item \textbf{Generative and Predictive Models:} Neural architectures built to generate new data structures, forecast future environmental conditions, or carry out hierarchical task decomposition. These models are frequently used to ``hallucinate'' potential solutions or subgoals, which are subsequently checked thoroughly by a symbolic system component \cite{Ciatto2021-ob,Gupta2024-kp}.
+  \item \textbf{Reinforcement Learning:} These models improve agent behavior by learning through trial--and--error within a specified environment. These neural components focus on policy learning and skill acquisition, either operating unconstrained or guided by symbolic boundaries to ensure that the learned behaviour remains within safety or logic guardrails \cite{Chopra2024-pb,Kamath2024-wl}.
+  \item \textbf{Discriminative and Perception Models:} Neural components are responsible for feature extraction, object classification, and spatial understanding. Their main function is to process high--dimensional sensory data (like vision or audio) to generate grounded state information that can be used by symbolic reasoning layer \cite{Gonzalez-Santamarta2025-wx,10.5555/3709347.3744089}.
+\end{itemize}
+
+\paragraph{{RQ3 [Symbolic Mechanisms].}}
+\begin{itemize}
+  \item \textbf{Classical Planning:} Search--based techniques generate a deterministic sequence of actions to reach a goal state from a known initial state. This approach uses defined operators and symbolic search algorithms, such as A* or MCTS \cite{Keller2025-pw}, to guarantee the logical consistency of long--term plans.
+  \item \textbf{Formal Logic and Solvers:} Declarative systems used for mathematical verification, constraint satisfaction, or logical inference. These components utilise formal languages (e.g., LTL \cite{Nedisan_Videsjorden2025-xz}, ASP \cite{DArco2025-jn}) and solvers (e.g., SMT \cite{Sadowski2025-uz}) to prove the feasibility of plans or to derive new knowledge from existing symbolic facts.
+  \item \textbf{Knowledge Representation:} Solutions that utilize semantic structures, such as Knowledge Graphs \cite{Nedisan_Videsjorden2025-xz} or Ontologies \cite{10.5555/3709347.3744089}, to organize information about the world. These provide the agent with a stable, symbolic ``grounding'' that constrains neural outputs and ensures that decision--making is informed by structured, factual relationships.
+  \item \textbf{Cognitive Architectures:} Frameworks inspired by human mental models, focusing on agency, belief--desire--intention (BDI) loops \cite{Chaput2021-gt,10.5555/3709347.3743930}, and deliberative reasoning. These architectures handle the agent's high--level ``mental state," coordinating reactive behaviours with long--term goal management.
+  \item \textbf{Reactive and Execution Control:} Programmatic structures that handle real--time task execution and lower--level control loops. This includes the use of state machines \cite{Jain2024-gb}, Behaviour Trees \cite{Pezzato2023-mm}, or mathematical motion constraints to ensure that the agent's physical or digital execution remains stable \cite{10.1109/IROS51168.2021.9635941}.
+\end{itemize}
+
+\paragraph{{RQ3 [Memory Systems].}}
+\begin{itemize}
+  \item \textbf{Working Memory:} Solutions that use volatile, short-term storage to keep the immediate context of a task. This mechanism is typically used to store temporary state variables, current user instructions, or ephemeral rules needed for ongoing execution cycle \cite{Keller2025-pw,Wang2025-ha}.
+  \item \textbf{Episodic Memory:} Solutions that maintain a historical record of particular past events and agent experiences. This allows the agent to reference a ``trace'' of previous steps to inform decision--making and prevent repeating past errors over an extended period of time \cite{Nam2020-mo,Xia2025-fp}.
+  \item \textbf{Semantic Memory:} Solutions involving the storage of factual, structured knowledge about the world that remains invariant across different tasks. This often includes formalised knowledge bases \cite{Kane2022-uk}, ontologies, or ``TBox/ABox'' structures that provide the agent with a stable conceptual framework \cite{Sadowski2025-uz}.
+  \item \textbf{Procedural Memory:} Solutions concentrate on retaining skills, ``how--to'' sequences, or internal procedural rules. This mechanism frequently employs Domain Specific Languages (DSLs) \cite{10.1145/3701716.3715247} or database--backed scripts to specify the standard operating procedures that the agent needs to follow.
+  \item \textbf{World Model:} Solutions that maintain a comprehensive internal representation of the environment's state. This enables the agent to perform internal simulations, or ``imagination'' cycles \cite{Grosvenor2025-ie,Lorang2025-ot}, to predict potential outcomes and plan actions without immediate interaction with the environment.
+\end{itemize}
+
+\paragraph{{RQ3 [Self--Correction Approaches].}}
+\begin{itemize}
+  \item \textbf{Intrinsic:} Correction loops on agent's own thoughts or plans for consistency. This involves metacognitive activities that help detect logical gaps either beforehand or during execution \cite{Namasivayam2023-oe}.
+  \item \textbf{Extrinsic:} Reactive correction based on external signals \cite{10.1609/aaai.v38i18.30006}. The agent executes an action, observes a failure or an unexpected result in the environment, and utilises this feedback to adjust its subsequent planning or behavior \cite{Nedisan_Videsjorden2025-xz}.
+  \item \textbf{Formal Verification:} The application of hard--coded logical checkers or symbolic validators (e.g., PDDL validators \cite{Lin2024-ar,10.1609/aaai.v38i18.30006}) that provide an objective ``proof'' of plan invalidity. These systems mathematically identify violations of the state--space or action--logic.
+  \item \textbf{Multi--Agent Audit:} A decentralised correction mechanism where a specialised agent (an ``Auditor'' \cite{Li2025-cc}, ``Judge'' \cite{10.5555/3545946.3598956,Sadowski2025-uz}, or ``Critic'' \cite{Jia2025-ht}) is responsible for reviewing and catching the mistakes of the primary planning agent through a separate validation layer.
+  \item \textbf{Human--in--the--Loop:} Correction mechanisms that rely on human intervention to provide the corrective signal. The agent pauses or presents its plan for human review, receiving direct adjustment instructions to ensure successful task completion \cite{Kane2022-uk}.
+\end{itemize}
+
+\paragraph{{RQ3 [Compliance Reasoning Paradigms].}}
+\begin{itemize}
+  \item \textbf{Logic and Rule--Based:} Compliance enforcement through hard--coded logical statements, BDI constraints \cite{10.5555/3709347.3743930}, or symbolic rule--engines. These establish a deterministic boundary that the agent's actions cannot break.
+  \item \textbf{Agent--Based Auditing:} A structural method where compliance is maintained by a specialised auditor agent \cite{Chang2025-rs}. This agent reviews the primary agent's proposed actions against rules or policies before execution is authorised.
+  \item \textbf{Formal Verification:} Using mathematical proofs or exhaustive state--space searches to confirm compliance \cite{Lee2025-wn,10.1109/IROS51168.2021.9635941}. These methods offer a theoretical guarantee that the agent stays within a compliant state throughout the task horizon.
+  \item \textbf{Trace and Behavioural Monitoring:} An observational approach where compliance is evaluated after or during operation by analysing the agent's ``traces'' (thought logs or action history) \cite{Nedisan_Videsjorden2025-xz}. This includes monitoring LLM reasoning processes for hallucinations or policy violations.
+  \item \textbf{Human--in--the--Loop:} Manual supervision involving a human overseer who finalises compliance validation, ensuring adherence to safety and ethical standards not yet formalised in the system \cite{Xia2025-fp}.
+\end{itemize}
+
+\subsection{Validation Plan}
+
+To ensure the rigour and credibility of the systematic mapping process, this study follows the validation principles outlined by Petersen et al. \cite{PETERSEN20151}. Multiple validity dimensions are addressed to minimise bias and strengthen confidence in the findings.
+
+\subsubsection{Descriptive Validity Strategy}
+
+\begin{description}
+  \item[Goal.] Ensure all data is recorded accurately and objectively.
+  \item[Strategy.] Use a predefined data extraction form to capture all relevant information.
+\end{description}
+
+\subsubsection{Theoretical Validity Strategy}
+
+\begin{description}
+  \item[Goal.] Ensure that the study captures what it intends to capture, minimising bias in study selection and data interpretation.
+  \item[Strategies.] \leavevmode
+  \begin{itemize}
+    \item Apply inclusion/exclusion criteria consistently using decision rules.
+    \item Use backward--and--forward snowballing to mitigate the risk of missing relevant studies.
+    \item Keep a log of excluded studies and reasons for exclusion.
+  \end{itemize}
+\end{description}
+
+\subsubsection{Interpretive Validity Strategy}
+
+\begin{description}
+  \item[Goal.] Ensure that conclusions drawn are reasonable and grounded in the data.
+  \item[Strategy.] To ensure that conclusions are objectively grounded, all findings are derived strictly from the data extracted during the classification process. Every statement and conclusion is supported by the necessary citations from the primary studies to minimise researcher bias and maintain interpretive transparency.
+\end{description}
+
+\subsubsection{Repeatability Strategy}
+
+\begin{description}
+  \item[Goal.] Allow other researchers to replicate the study.
+  \item[Strategy.] \leavevmode
+  \begin{itemize}
+    \item Fully document the search strategy, inclusion/exclusion criteria, data extraction template, and classification schemes.
+    \item Archive datasets, search strings, and analysis scripts in an open repository.
+    \item Clearly describe any deviations from the planned protocol.
+  \end{itemize}
+\end{description}
+
+\subsection{Validity Evaluation}
+
+The high overall rigour (5.30 average) provides a stable foundation for identifying structural gaps. However, significant variance exists in the correlations between quality, publication venues, and study types, revealing insights into the field's current maturity.
+
+\paragraph{Reporting Trends by Research Type.}
+The assessment reveals that quality ``penalties'' are often a byproduct of the specific research paradigm. Philosophical papers and literature reviews often omit empirical evidence because, by definition, they focus on abstract theorising or synthesis.
+
+A more critical finding is that nearly all instances of missing results and empirical evidence occur within \textit{Solution Proposals}. Several papers \cite{10.5555/3545946.3598956,Ciatto2021-ob,10.5555/3709347.3743930} propose new hybrid architectures but fail to provide the structured data or procedural transparency required for autonomous verification. This identifies a risk where new architectures are being proposed faster than they can be rigorously documented.
+
+\paragraph{Venue-Specific Rigor.}
+The higher reporting standards in top-tier robotics forums, compared with the variability in venues like AAMAS, suggest that emerging \textbf{Solution Proposals} are being introduced faster than they can be rigorously documented in some communities. This identified risk is particularly prevalent in studies that fail to provide the procedural transparency required for autonomous verification.
+
+\paragraph{The Validity Reporting Gap.}
+A critical finding is the discrepancy between system limitation reporting (92\%) and formal validity reflection (79\%). While authors are largely transparent about the functional boundaries of their systems, they rarely reflect on the formal validity of their studies.
+
+\paragraph{Validity and Generalizability.}
+A consistent interpretive challenge is the assumption of broad applicability. Many top--performing studies meet rigorous standards in 3D simulation benchmarks but do not address whether their findings will translate to real-world physical environments. This underscores a possible disconnect between the logic in simulations and the complex, non-linear nature of actual physical deployment.
+
+\paragraph{Implications for the Mapping Conclusions.}
+The high score for methodological description (93\%) ensures that findings like the \textit{Logical--Safety Gap} and the \textit{Contextual Fragility Gap} are documented clearly enough for the community to transition toward a more rigorous paradigm of ``autonomous verification.'' These gaps represent genuine architectural frontiers rather than poor reporting.
+
+\subsubsection{Theoretical Validity Threats}
+Following Petersen et al. \cite{PETERSEN20151}, we prioritized peer--reviewed databases (IEEE Xplore, ACL, Scopus). However, in this field, a significant portion of research is released as preprints. By excluding non--peer--reviewed, this study may be missing emerging architectural patterns from late 2024 and early 2025 that have not yet completed the peer--review cycle.
+
+Furthermore, our search string focused on ``hybrid'' and ``planning'' constructs. The notable absence of GUI--based hybrid agents in our results, despite their industry presence, suggests that software--centric agents may utilize different taxonomies not captured by our specific search string. This lets us think we may have created a terminological barrier.
+
+\subsubsection{Interpretive Validity Threats}
+To manage the high volume of data, an LLM (Gemini 3 Flash) was utilised to assist with the initial data extraction. This introduces a threat: a neural model is used to classify research on neural model limitations. To mitigate this, a manual verification of all of the extraction fields was performed, cross--referencing the model's output against the primary study text to ensure accuracy.
+
+There is a risk that our quality assessment is optimistic, as the rubric did not explicitly penalise the lack of real--world industrial validation, which is typical for the currently dominant \textbf{Solution Proposal} research type.
+
+\subsubsection{Descriptive Validity Threats}
+Our findings show a significant surge in publications for 2025 ($n = 33$). Because this study was conducted while 2025 publications were still being indexed, the data represent a ``snapshot'' of the explosion phase. Additionally, to ensure descriptive consistency, papers extracted early in the process were re--reviewed against the final refined taxonomy.
+
+\subsubsection{Generalizability and External Validity Threats}
+A total of 52.7\% of the identified solutions are concentrated in \textbf{Embodied AI and Robotics}. Consequently, the identified \textit{Temporal--Simulation Gap} may be a specific artefact of the robotics domain, where spatial grounding is paramount, and may not fully generalise to digital--only software agents.
+
+Additionally, the study was restricted to English--language publications. This introduces selection bias, as significant contributions from major AI research hubs in non--English speaking regions, particularly East Asia, may be underrepresented in the mapping.
+
+\subsubsection{Conclusion on Validity Threats}
+The finding that 90\% of papers are \textbf{Solution Proposals} could be influenced by another selection bias; by searching for ``architectures'' and ``mechanisms,'' the search naturally invites papers that propose new systems. While we explicitly screened for evaluation papers, the lack of dedicated \textbf{Evaluation Research} remains a credible finding about the field's current maturity, even after accounting for search bias.

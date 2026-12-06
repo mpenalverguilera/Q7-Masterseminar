@@ -1,0 +1,53 @@
+% Seminar-report layout (Springer LNCS).
+% Rebuilt from the PDF of the report dated 28 March 2026. Compile this file to
+% compare against that PDF. main.tex holds the same content in the journal layout.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{cite}
+\usepackage{float}
+\usepackage{hyperref}
+% URLs in blue roman type, as the Springer template suggests and the report has them
+\usepackage{color}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+
+% The report sets every figure and table exactly where it stands in the text.
+\floatplacement{figure}{H}
+\floatplacement{table}{H}
+
+\begin{document}
+
+\title{Long-Horizon Task Planning for Autonomous Agents with Hybrid Architecture: a Systematic Mapping Study}
+\titlerunning{Hybrid Agents Mapping Study}
+
+\author{Marc Peñalver Guilera\inst{1} \and
+Habtom Kahsay Gidey\inst{1}\orcidID{0000-0001-5802-2606} \and
+Alexander Lenz\inst{1} \and
+Alois Knoll\inst{1}\orcidID{0000-0003-4840-076X}}
+\authorrunning{M. Peñalver Guilera et al.}
+
+\institute{Technical University of Munich, Munich, Germany\\
+\email{marc.penalver@estudiantat.upc.edu, \{habtom.gidey, alex.lenz, knoll\}@tum.de}}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/00_abstract}
+\keywords{Autonomous Agents \and Hybrid Architectures \and Long-Horizon Planning \and Large Language Models \and Neuro-symbolic AI}
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_methodology}
+\input{sections/03_results}
+\input{sections/04_discussion}
+\input{sections/05_conclusion}
+
+% The report lists all 69 entries of the bibliography, cited or not.
+\nocite{*}
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

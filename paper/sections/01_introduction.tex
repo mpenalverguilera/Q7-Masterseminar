@@ -1,0 +1,32 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Thanks to predefined rules and meticulously designed workflows, traditional Robotic Process Automation (RPA), delivers significant value through cost reduction, improved efficiency, and error mitigation. For this reason, it has dominated the field of task automation for decades.
+
+However, RPA systems tend to be rigid and fragile, making it difficult for them to adjust to changing environments or unforeseen user interface alterations \cite{prucha2025llmagentsnewrpa}.
+
+The recent advances in Large Language Models (LLMs) have catalysed a paradigm shift toward cognitive automation, introducing a new class of ``language agents''. Contrary to traditional RPA, LLM--based agent are entrusted with the reasoning, planning, and decision--making required to achieve a goal. The inherent flexibility they have, due to their generalised knowledge capabilities, empowers them to tackle complex tasks with minimal tuning. This has historically been beyond the reach of traditional automated systems \cite{chen2024relyllmagentsdraft,prucha2025llmagentsnewrpa,doi:10.34133/icomputing.0124}.
+
+\subsection{Problem Statement}
+
+The shift from strict, rule-based systems to adaptable agents has created a core trade-off: the ``flexibility--compliance dilemma. Traditional RPA guarantees high compliance at the cost of flexibility. At the same time, current LLM--based agents offer remarkable flexibility but suffer from significant deficits in reliability, especially as task complexity and horizon length increase \cite{prucha2025llmagentsnewrpa}. Empirical evidence from benchmarks, such as \textit{TravelPlanner}, shows that even state--of--the--art models like GPT--4--Turbo achieve success rates as low as 4.4\%. Such failures highlight the main problem of LLMs, maintaining a coherent strategy over an extended sequence of actions \cite{chen2024relyllmagentsdraft}.
+
+These compliance issues arise from cognitive limitations in existing LLM architectures, as models struggle to reason over long contexts. Furthermore, they are notably weak in self--correction, often failing to recognize their own mistakes, and tend to produce confident yet incorrect outputs, a phenomenon known as hallucination. The research frontier aims to resolve this dilemma by developing cognitive architectures -- multi--component frameworks that support and guide an LLM's reasoning. These systems explicitly differentiate between high--level planning and low--level execution, include feedback loops based on environmental reality for robust self-correction, and allow for dynamic replanning to handle unforeseen changes \cite{chen2024relyllmagentsdraft,prucha2025llmagentsnewrpa,doi:10.34133/icomputing.0124}.
+
+\subsection{Research Objectives and Questions}
+
+The research goal of this study is to map and categorize the architectural strategies currently employed in the literature. Following the guidelines for systematic mapping \cite{PETERSEN20151}, this study pursues the following specific objectives:
+
+\begin{enumerate}
+  \item \textbf{Objective 1: Mapping the Research Landscape and Trends.} To systematically analyse publication trends, research types, and venues to understand the evolution of hybrid long--horizon planning.
+  \item \textbf{Objective 2: Identification of Challenges and Paradigms.} To identify the specific limitations current frameworks aim to address and the automation paradigms where these solutions are deployed.
+  \item \textbf{Objective 3: Synthesis of Mechanisms and Research Gaps.} To categorise the architectural mechanisms (e.g., Multi--Agent Systems (MAS), cognitive architectures) employed in the literature and identify existing gaps.
+\end{enumerate}
+
+To achieve these objectives, this study addresses the following Research Questions (RQs):
+
+\begin{description}
+  \item[RQ1:] What is the trend in publication over time and the distribution of research types and venues in the field of hybrid long--horizon planning?
+  \item[RQ2:] What specific challenges and limitations in autonomous agents do current hybrid architectures aim to address, and what paradigms are they intended to automate?
+  \item[RQ3:] What architectural mechanisms are employed by MAS and agentic AI systems to address these challenges, and what are the identified gaps for long--horizon task automation?
+\end{description}

@@ -1,0 +1,80 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Interpretation of RQ1: The Pace of Architectural Innovation}
+
+\paragraph{A Solution-Oriented Research Environment.}
+The absence of \textbf{Evaluation Research} and \textbf{Validation Research} suggests that the field has not performed comprehensive evaluations on all the proposed solutions nor real--world validation.
+
+Additionally, the lack of \textbf{Philosophical Papers} after 2021 indicates that researchers are moving away from abstract theorising towards the design of practical architectures for specific problems. In this context, the ``theory'' is likely integrated directly into the \textbf{Solution Proposals} themselves, signalling a pragmatic, implementation-oriented approach to tackling the long--term challenge.
+
+\paragraph{A Fast--Paced Research Environment.}
+The field is focused on engineering practicality, enabling researchers to quickly showcase tangible implementations and prioritising rapid sharing over the longer review times typical of journals. This can be infered by the 2:1 ratio of conference papers to journals. Hence, the idea that current theoretical work is mostly presented within architectural prototypes rather than as standalone philosophical concepts is reinforced by this arguement.
+
+\paragraph{The Need for Consolidation and Synthesis.}
+The emergence of \textbf{Literature Reviews} in 2024 and the rise in 2025 indicate that the volume of primary research has grown enough to require consolidation. This marks a transition from merely exploring to synthesising, in which the community seeks to develop shared taxonomies and establish standard benchmarks for hybrid agents.
+
+\subsection{Interpretation of RQ2: Domain Disconnects and Flaw Mitigation}
+
+\paragraph{The Dominance of Robotics within the Dataset.}
+The high representation of \textbf{Embodied AI/Robotics} in this dataset likely stems from the specific needs of the physical environment. Robotic tasks usually demand a complex perception system to understand unstructured surroundings and a reliable planning component to perform tasks safely and logically \cite{Wang2025-ha}. In this systematic map, robotics is evidently the main area where the neural-symbolic division is tested against real--world constraints.
+
+\paragraph{The Disconnect with Enterprise Settings.}
+Considering the initial motivation of this research---shifting Enterprise RPA towards cognitive automation---the data suggests a disconnect between industry ambitions and current academic research. While balancing flexibility and compliance remains crucial for the future of RPA~\cite{prucha2025llmagentsnewrpa}, the exploration of long-horizon hybrid agents for complex \textbf{Knowledge-intensive BPM} is notably less developed than for robotic or more general applications.
+
+\paragraph{Fixing Fundamental Flaws.}
+The high frequency of \textbf{Explainability} and \textbf{Long-Horizon Failure} challenges provides a clear justification for shifting towards hybrid architectures. This indicates that researchers mainly leverage symbolic components to offer formal logic and deterministic planning \cite{Xu2022-ab}, which neural models often struggle with, while using neural components to manage high-dimensional perception required for \textbf{Unstructured Environments} \cite{10.1613/jair.1.13754}.
+
+Moreover, the lower counts for \textbf{Agent Capabilities} and \textbf{Data Inefficiency} imply that the field's current focus is not on adding new features to agents but on addressing fundamental issues of reliability and transparency. The presence of \textbf{Environment-Agnostic} solutions further reflects academic interest in modularity, considering the neural-symbolic interface as an independent architectural challenge.
+
+\paragraph{Dual Planning Approach.}
+A significant portion (roughly 41\%) of robotics--centered papers focus on \textbf{Computational Performance}. This can be explained by a growing trend toward dual-planning architectures that mimic human cognitive processes: utilising fast but potentially unreliable neural components for immediate reactions and slow but reliable symbolic components for strategic planning \cite{10.5555/3635637.3662884}.
+
+\subsection{Interpretation of RQ3: Mapping the Structural Gaps}
+
+\subsubsection{Established Neuro-Symbolic Design Patterns}
+
+\paragraph{The Translation-Based Front-End.}
+As shown in \textbf{Fig.~\ref{fig:neural-symbolic}}, the most common architectural interface in the dataset is the coupling of \textbf{Foundational Models (FM)} with \textbf{Classical Planning}, representing a standardised \textbf{Translation-Based Front-End}. In this setup, the neural component acts as a semantic engine rather than just a perception layer \cite{10.1609/aaai.v38i18.30006}, translating unstructured natural language or visual intent into a formal symbolic action language \cite{dagan2023dynamicplanningllm}. This design reflects an architectural strategy to reduce the unreliability and ``hallucination'' risks associated with large-scale neural models; researchers use the neural layer for its semantic flexibility, while the symbolic planner ensures logical consistency and supports long--term planning.
+
+\paragraph{The Generative-Verification Loop.}
+The combination of \textbf{Generative and Predictive Models} with \textbf{Formal Logic and Solvers}, also shown in \textbf{Fig.~\ref{fig:neural-symbolic}}, demonstrates a \textbf{Generative-Verification Loop}. In this pattern, the neural engine's flexibility is used to generate potential solutions, which are then checked against mathematical guardrails or temporal logic constraints \cite{luo2023obtaining}. The frequent appearance of this pairing in the literature indicates a strong emphasis on formal correctness and verifiable compliance in systems that incorporate generative neural engines.
+
+\paragraph{Scrutability in Policy Optimisation.}
+The clustering between \textbf{Reinforcement Learning} and \textbf{Cognitive Architectures} identifies a distinct pattern for achieving \textbf{Scrutability in Policy Optimisation}. This mechanism implies an integration in which symbolic frameworks are utilised to manage an agent's ``mental state'' and intentions as it learns policies through interaction \cite{Chaput2021-gt}. This suggests that when neural models are utilised for policy optimisation, researchers frequently employ cognitive symbolic structures to provide a level of intentionality and transparency that neural weights alone cannot provide \cite{10.5555/3545946.3598956}.
+
+\paragraph{Mid-Level Orchestration.}
+The presence of \textbf{Generative and Predictive Models} in both \textbf{Classical Planning} and \textbf{Reactive and Execution Control} highlights their function in \textbf{Mid-Level Orchestration}. These models serve as intermediaries, dividing complex tasks into smaller, manageable subgoals \cite{Gupta2024-kp}. These subgoals are then handled by either high-level symbolic search algorithms for strategic planning or by real-time control loops for immediate execution, effectively linking abstract goals with physical or digital action \cite{10.1613/jair.1.13754}.
+
+\subsubsection{Component Specialisation and Configuration Roles}
+
+\paragraph{Environmental Modelling Specialisation.}
+The distribution of neural components reveals a specialised function in how stochastic models connect with physical or digital environments. \textbf{Generative and Predictive Models} are 61.5\% affine for \textbf{Unstructured Environments} (\textbf{see Fig.~\ref{fig:neural-challenges}}), suggesting a pattern where these models are used specifically to manage environmental ambiguity and state estimation \cite{Chalvatzaki2023-ew,Xia2025-fp}. Similarly, the concentration of \textbf{Discriminative and Perception Models} in \textbf{Brittleness} (50.0\%) and \textbf{Unstructured Environments} (41.7\%), matching their role in approximating the current state via non-linear sensor fusion \cite{Nam2020-mo}. Their correlation with \textbf{Explainability} (15.4\%) probably reflects their connection with \textbf{Semantic Memory} structures rather than innate transparency in neural mechanisms \cite{Sampath2025-ot}.
+
+\paragraph{Symbolic Roles in Temporal Consistency and Intent.}
+In the symbolic layer, \textbf{Classical Planning} remains the preferred approach for maintaining logical consistency over extended timeframes, as shown by its high affinity for \textbf{Long-Horizon Failure} (45.5\%) in \textbf{Fig.~\ref{fig:symbolic-challenges}}. By using search-based algorithms, architectures reduce sequencing failures that neural models alone struggle with \cite{dagan2023dynamicplanningllm}. In contrast, the sharp specialisation of \textbf{Cognitive Architectures} in \textbf{Explainability} (62.5\%) suggests that high-level mental modelling is mainly employed to provide intentionality \cite{Chang2025-rs,Jain2024-gb}. This implies that symbolic structures are seen as necessary to make complex agent decisions understandable to human observers.
+
+\paragraph{Agent Configuration and Correction Paradigms.}
+The dominance of \textbf{Single-Agent} systems (68\%) likely reflects the simpler implementation of centralised architectures. However, the significantly higher affinity of single-agent configurations for \textbf{Brittleness} and \textbf{Unstructured Environments}, shown in \textbf{Fig.~\ref{fig:agent-configuration}}, implies that the fragility of integration is viewed as an internal architectural failure \cite{Gupta2024-kp}. This is echoed in the preference for \textbf{Intrinsic Reflection} (52.9\%) to prevent failures internally (\textbf{see Fig.~\ref{fig:self-correction}}) \cite{Namasivayam2023-oe}. Conversely, \textbf{Multi-Agent Systems (MAS)} are prioritised for \textbf{Explainability} (50.0\%) and \textbf{Multi-Agent Auditing} (60.0\%), suggesting that researchers use role-based separation to address the ``black-box'' nature of neural models through external oversight and explicit communication traces \cite{Sadowski2025-uz}.
+
+\paragraph{The Human-in-the-Loop Boundary.}
+Despite the push for automated self-correction, \textbf{Human-in-the-Loop (HITL)} remains the clear standard for addressing \textbf{Safety and Compliance}, as shown in \textbf{Fig.~\ref{fig:self-correction}}. HITL serves as a reliable fallback when automated symbolic reasoning reaches its limits, particularly in high-stakes scenarios. This identifies a significant boundary in current autonomous capabilities, where human intervention remains the only reliable guarantor of verifiable compliance \cite{Lee2025-wn}.
+
+\subsubsection{Identified Architectural Gaps}
+
+\paragraph{The Contextual Fragility Gap.}
+\textbf{Foundational Models} largely operate without durable anchors, relying instead on the transient window of the prompt (\textbf{Working Memory}) in approximately 40\% of cases. This utilisation pattern, identified in \textbf{Fig.~\ref{fig:neural-memory}}, highlights a potential gap in understudied ensembles that decouple long-term planning from the FM context window. Without persistent anchors, these architectures face a significant risk for extended task durability, as the agent's ``memory'' remains tethered to volatile context rather than stable, long-term symbolic structures.
+
+\paragraph{The Logical-Safety Gap.}
+Although safety is a key driver of hybrid architecture adoption \cite{Cai2025-tf}, the distribution reveals a notable gap: symbolic layers are primarily used for logical task execution, with safety often viewed as a secondary outcome (\textbf{see Fig.~\ref{fig:compliance}}). This disconnect is further underscored by the overlap between symbolic techniques and compliance reasoning; the dependence on broad \textbf{Logic and Rule-Based} systems across various symbolic methods shows that the industry's need for fully reliable compliance is being addressed with general-purpose logic rather than specialised safety-critical reasoning.
+
+Additionally, the 50\% rate of explainability in \textbf{MAS} indicates that researchers prefer using role-based decomposition as an external audit method rather than an internal limitation. By introducing an ``Auditor'' agent to supervise an ``Actor,'' compliance is maintained through decentralised monitoring and behavioral traces, offering oversight that the symbolic layer alone cannot yet guarantee \cite{Cai2025-tf,10.1609/aaai.v39i14.33598}. This reinforces the hypothesis that the fragility in neural-symbolic integration is that it results from internal failures of the individual agent, which should be addressed with external oversight.
+
+\paragraph{The Temporal-Simulation Gap.}
+Internal simulation is currently employed as a ``reactive'' tool, correcting perception in the immediate environment, rather than a ``proactive'' tool for simulating future sequences. While \textbf{World Models} show 100\% affinity for \textbf{Unstructured Environments} and \textbf{Brittleness}, they demonstrate a 0\% affinity for \textbf{Long-Horizon Failure} in the normalized data (\textbf{Fig.~\ref{fig:memory-challenges}}). Without this temporal dimension, the self-correction of hybrid agents remains limited to immediate error recovery (via extrinsic feedback) or error prevention (via intrinsic reflection), rather than long-term strategic prevention through future-state simulation.
+
+\paragraph{The Cognitive Modelling Gap.}
+A notable structural gap exists in the absence of direct interaction between \textbf{Cognitive Architectures} and both \textbf{Generative/Predictive Models} and \textbf{Discriminative/Perception Models}. This gap indicates that high-level mental modeling is mainly mediated by planning or logic layers and seldom directly interfaces with raw perceptual processing or generative loops. These findings describe current neuro-symbolic engineering as primarily focusing on ``Translation,'' ``Grounding,'' and ``Verification'' pipelines, with limited integration of deep cognitive frameworks and neural sensing unexplored.
+
+\paragraph{The Flexibility-Compliance Dilemma.}
+The primary challenge of balancing flexibility and compliance is well recognized in the literature. However, the mapping indicates that peer-reviewed studies have yet to develop consistent patterns or specific reasoning methods to address this issue, aside from conventional symbolic constraints. Existing architectures tend to focus on the flexibility of generative neural engines, often viewing compliance as a secondary outcome of the execution process rather than a fundamental architectural feature priority.

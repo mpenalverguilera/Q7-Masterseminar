@@ -1,0 +1,176 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: Publication Trends and Venues}
+
+\subsubsection{Trend of Research Facets}
+The field is experiencing an exponential growth, rising from one paper in 2020 to thirty--three in 2025.
+
+\textbf{Solution Proposals} account for approximately 90\% of the total mapped literature. Notably, there is a complete absence of papers identified as pure \textbf{Evaluation Research} or \textbf{Validation Research}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig01_research_types_by_year.pdf}
+  \caption{Publication trends and research types in hybrid long-horizon planning (2020--2025).}
+  \label{fig:research-types}
+\end{figure}
+
+\subsubsection{Publication Venues and Distribution of Venue Categories}
+AAMAS and ICRA emerge as the principal hubs for hybrid long-horizon architectures, together accounting for roughly 20\% of the total papers identified.
+
+Nevertheless, there are 35 different venues with only a single publication each. Hence, the application of long--horizon hybrid agents is distributed across diverse fields, including IoT \cite{Nedisan_Videsjorden2025-xz}, Human-Machine Interaction \cite{Li2025-cc}, and industrial software applications \cite{Grosvenor2025-ie}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig02_venues_and_venue_type.pdf}
+  \caption{Distribution of publication venues (2020--2025), highlighting the dominance of AI and robotics hubs.}
+  \label{fig:venues}
+\end{figure}
+
+\subsection{RQ2: Challenges and Automation Paradigms}
+
+\subsubsection{Automation Paradigms}
+The research is concentrated in the areas of \textbf{Embodied AI/Robotics} and \textbf{Environment--Agnostic} frameworks, which represent nearly 90\% of the mapped literature.
+
+Within the scope of this systematic map, robotics appears to be the primary domain where the neural--symbolic split is functionally tested as it is the most frequent application context, accounting for 52.7\% of the studies.
+
+A substantial subset of the literature (36.4\%) is classified as \textbf{Environment-Agnostic}. These studies propose architectures designed to solve the general logic of automation without being tailored to a specific physical or digital setting. Notably, \textbf{Knowledge-intensive BPM} represent only 3.6\% of the papers.
+
+The remaining studies in \textbf{Specialised Domains} (7.3\%) cover niche applications such as narrative planning \cite{Xu2022-ab} and dialogue management \cite{Chaput2021-gt}. They remain marginal to the core research effort, which is currently focused on broader challenges in robotic and generalised task execution. These results are inherently limited by the search string and inclusion criteria and reflect the state of the mapped literature rather than the full automation field.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig03_automation_paradigms.pdf}
+  \caption{Distribution of automation paradigms across identified solution proposals.}
+  \label{fig:paradigms}
+\end{figure}
+
+\subsubsection{Challenges Addressed}
+The research is being drived by five major drivers: \textbf{Explainability} \cite{Chopra2024-pb,Gupta2024-kp}, \textbf{Long-Horizon Failure} \cite{Chalvatzaki2023-ew}, \textbf{Unstructured Environments} \cite{10.1613/jair.1.13754}, \textbf{Computational Performance} \cite{Chang2025-pw}, and \textbf{Brittleness} \cite{10.1609/aaai.v38i18.30006,Yang2025-op}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig04_primary_challenges.pdf}
+  \caption{Frequency of primary challenges addressed by hybrid architectures.}
+  \label{fig:challenges}
+\end{figure}
+
+\subsection{RQ3: Architectural Mechanisms}
+
+\subsubsection{Neural Architectural Classes}
+The distribution of neural components reveals a functional specialisation based on how stochastic models interact with the environment. \textbf{Foundational Models (FM)} emerge as the ``generalist'' component, demonstrating high affinity across \textbf{Explainability} (46.2\%) and \textbf{Long-Horizon Failure} (38.5\%) \cite{Keller2025-pw,Kwon2025-vh}. In the literature, FMs are primarily utilised as semantic engines that translate unstructured data into high-level abstractions for symbolic consumption \cite{Gupta2024-kp}.
+
+In contrast, \textbf{Generative and Predictive Models} demonstrate a specialised role, with a 61.5\% affinity for \textbf{Unstructured Environments} \cite{DArco2025-jn,Xia2025-fp}.
+
+Similarly, \textbf{Discriminative and Perception Models} show a concentration in \textbf{Brittleness} (50.0\%) and \textbf{Unstructured Environments} (41.7\%) \cite{Gonzalez-Santamarta2025-wx,Sampath2025-ot}. These models exhibit a lower correlation with \textbf{Explainability} (15.4\%) than other neural classes.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig05_heatmap_challenges_neural_normalized.pdf}
+  \caption{Affinity heatmap between Neural Architectural Classes and identified research challenges, illustrating the distribution of model types across problem domains.}
+  \label{fig:neural-challenges}
+\end{figure}
+
+\subsubsection{Symbolic Architectural Mechanisms}
+\textbf{Classical Planning} serves as the primary tool for environmental management within the identified literature, showing its highest affinity for \textbf{Unstructured Environments} (59.1\%) and \textbf{Long-Horizon Failure} (45.5\%) \cite{dagan2023dynamicplanningllm,Ichida2023-ed}.
+
+\textbf{Cognitive Architectures} (such as BDI \cite{Chang2025-rs,Chaput2021-gt}) demonstrate a focus on \textbf{Explainability} (62.5\%), with high--level mental models employed to address agent transparency \cite{Jain2024-gb,Li2025-cc}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig06_heatmap_challenges_symbolic_normalized.pdf}
+  \caption{Affinity heatmap between Symbolic Architectural Mechanisms and research challenges, showing the frequency of search-based and logic-based solutions.}
+  \label{fig:symbolic-challenges}
+\end{figure}
+
+\subsubsection{Neuro-Symbolic Architectural Interfaces}
+The data identifies significant pairings between:
+\begin{itemize}
+  \item \textbf{Foundational Models} and \textbf{Classical Planning} \cite{10.1609/aaai.v38i18.30006}.
+  \item \textbf{Foundational Models} and \textbf{Formal Logic and Solvers} \cite{luo2023obtaining}.
+  \item \textbf{Foundational Models} and \textbf{Knowledge Representation}, often utilizing \textbf{Symbolic Knowledge Injection (SKI)} \cite{Chalvatzaki2023-ew,Ciatto2021-ob}.
+  \item \textbf{Reinforcement Learning} and \textbf{Cognitive Architectures} \cite{10.5555/3545946.3598956}.
+\end{itemize}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig07_heatmap_neural_symbolic.pdf}
+  \caption{Neural and Symbolic component pairings, identifying the most frequent hybrid architectural configurations in the literature.}
+  \label{fig:neural-symbolic}
+\end{figure}
+
+\subsubsection{Agent Configurations}
+\textbf{Single-Agent} systems dominate the agent's configurations, accounting for 68\% ($n = 38$) of the identified solutions. Normalised data reveals distinct functional specialisations across both configurations. \textbf{Multi-Agent Systems (MAS)} demonstrate a high affinity for \textbf{Explainability} (50.0\%), \textbf{Single-Agent} configurations show higher correlation with \textbf{Brittleness} (36.8\% vs. 22.2\%) and \textbf{Unstructured Environments} (47.4\% vs. 22.2\%).
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig08_heatmap_challenge_agent_configuration_normalized.pdf}
+  \caption{Normalised affinity heatmap between Agent Configurations and Research Challenges.}
+  \label{fig:agent-configuration}
+\end{figure}
+
+\subsubsection{Memory Types}
+The analysis of memory systems identifies \textbf{Working Memory} as the main baseline across different architectural classes.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig09_heatmap_neural_memory_absolute.pdf}
+  \caption{Absolute frequency distribution of Memory Types across Neural Architectural Classes.}
+  \label{fig:neural-memory}
+\end{figure}
+
+\textbf{Foundational Models (FM)} demonstrate a high utilisation of \textbf{Working Memory} (68.8\% within the memory type), with roughly 40\% of cases tethering these models to volatile context.
+
+\textbf{Semantic Memory} shows its strongest affinity for \textbf{Explainability} (55.6\%). A significant intersection is identified regarding \textbf{World Models}, which demonstrate a 100\% affinity for both \textbf{Unstructured Environments} and \textbf{Brittleness}, while showing 0\% affinity for \textbf{Long-Horizon Failure}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig10_heatmap_challenges_memory_normalized.pdf}
+  \caption{Normalised affinity heatmap between Memory Types and Challenges, illustrating the alignment between structured memory and task automation constraints.}
+  \label{fig:memory-challenges}
+\end{figure}
+
+\subsubsection{Self-Correction Mechanisms}
+The mapping of self-correction strategies reveals different preferences based on the primary challenge addressed. \textbf{Intrinsic Reflection} is the most frequent mechanism used for \textbf{Brittleness} (52.9\%) \cite{Namasivayam2023-oe}, while \textbf{Multi-Agent Auditing} is predominantly employed for \textbf{Explainability} (60.0\%) \cite{Cai2025-tf,10.1609/aaai.v39i14.33598}.
+
+\textbf{Human-in-the-Loop (HITL)} remains the primary standard for addressing \textbf{Safety and Compliance}, it accounts for roughly 50.0\% of the cases associated with this challenge \cite{Lee2025-wn}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig11_heatmap_challenges_correction_normalized.pdf}
+  \caption{Normalised affinity heatmap between Self-Correction Mechanisms and Challenges, illustrating the frequency of intrinsic reflection, multi-agent audits, and human-in-the-loop interventions.}
+  \label{fig:self-correction}
+\end{figure}
+
+\subsubsection{Compliance Reasoning}
+As illustrated in Fig.~\ref{fig:compliance}, the \textbf{Logic and Rule-Based} approach is the most common. It is commonly used for \textbf{Unstructured Environments} ($n = 20$) and \textbf{Long-Horizon Failure} ($n = 16$). Conversely, other paradigms like \textbf{Formal Verification} \cite{Silver2021-gz}, \textbf{Agent-Based Auditing} \cite{Jia2025-ht}, and \textbf{Trace and Behavioural Monitoring} \cite{Nedisan_Videsjorden2025-xz} are much less frequently represented, with many challenge intersections showing zero or near-zero counts.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig12_heatmap_challenges_compliance_absolute.pdf}
+  \caption{Absolute frequency distribution of Compliance Reasoning Paradigms across Challenges.}
+  \label{fig:compliance}
+\end{figure}
+
+\subsection{Quality Assesment}
+
+To assess the reliability of the 61 identified studies, a 6--point scoring rubric was used, adapted from the dimensions outlined by Petersen et al. \cite{PETERSEN20151}. The field generally exhibits a high standard of reporting, with an average rigour score of 5.30.
+
+\paragraph{Rigour Distribution and Venue Performance.}
+The distribution of studies across rigour categories is as follows:
+\begin{itemize}
+  \item \textbf{High Rigour (6/6):} 41 studies (67.21\%).
+  \item \textbf{Good Rigour (5/6):} 8 studies (13.11\%).
+  \item \textbf{Limited Rigour ($<$5/6):} 12 studies (19.67\%).
+\end{itemize}
+While some high--tier venues, such as AAAI, IROS, consistently achieve a quality score of 6.00, others such as AAMAS show an average score of 4.38.
+
+\paragraph{Analysis of Quality Criteria.}
+The studies show excellent adherence to defining clear goals (100\%) and describing the methodology used (93\%). Threats to validity were identified in 79\% of the papers, and 92\% of the authors explicitly recognised system limitations, consistent with descriptive validity requirements \cite{PETERSEN20151}).
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig13_qa_venues_barchart.png}
+  \caption{Mean quality scores across primary publication venues and research types.}
+  \label{fig:quality-venues}
+\end{figure}
