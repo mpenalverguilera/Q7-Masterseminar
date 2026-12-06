@@ -14,6 +14,7 @@ Dates are written DD-MM-YY (e.g. 26-11-25 = 26 Nov 2025).
 | 2 | Document-type fix (Scopus Review / ACM Survey, 2020 – search date) | A | 15-11-26 | Scopus, ACM | 15 + 8 = 23 | `population_a_doctype_fix-15-11-26/` |
 | 3 | Update: 2025 catch-up + 2026 (original types) | A | 15-11-26 | IEEE, Scopus, ACM | 1,028 + 185 + 468 = 1,681 | `population_a_update_15-11-26/` |
 | 4 | Full search | B | 15-11-26 | Scopus, ACM, IEEE (8 runs), Semantic Scholar | 112 + 29 + 19 + 595 = 755 | `population_b_15-11-26/` |
+| 5 | IEEE plural fix (count check; outcome pending supervisor) | A | 06-12-26 | IEEE | 994 + 811 = 1,805 (154 plural-only on the search date) | `population_a_plurals_fix/` |
 
 ---
 
@@ -333,3 +334,66 @@ are among the records to screen.
 
 50 records drawn from the 652 B records to screen (`reason` empty), seed 42:
 `python raw_exports/random_subset.py` → `raw_exports/population_b_subset_n50_seed42.csv`.
+
+---
+
+## 6. Population A: IEEE plural fix round (06-12-26)
+
+Supervisor, mail of 26-11-26: IEEE Xplore does not match the plurals of quoted phrases, so the IEEE string is run
+once more with the plural forms added, 2020 to the search date, and the difference to the current count is reported.
+If it is modest, it becomes a third logged fix round; if it is large, it is reported as a limitation.
+**Outcome: pending the supervisor's decision.** The exports are kept in full, as downloaded (duplicates of records
+already in the pool are left in; AASMS deduplicates).
+
+Plural forms added: "autonomous agents", "software agents", "multi-agents", "bots", "architectures"
+(19 terms, 1 wildcard). Hyphens instead of the en dashes shown in sections 1-3: IEEE ignores punctuation, so both
+run the same search.
+
+Filters: Conferences, Journals, Early Access Articles. Two runs: years 2020-2025 and year 2026 (as in section 3,
+no 2027). Search date 06-12-26.
+```
+(("Abstract":"autonomous agent" OR "Abstract":"autonomous agents" OR "Abstract":"software agent" OR "Abstract":"software agents" OR "Abstract":"multi-agent" OR "Abstract":"multi-agents" OR "Abstract":"bot" OR "Abstract":"bots" OR "Abstract":"agentic" OR "Abstract":"robotic") AND ("Abstract":"plan*") AND ("Abstract":"architecture" OR "Abstract":"architectures" OR "Abstract":"hybrid" OR "Abstract":"cognitive" OR "Abstract":"neuro-symbolic" OR "Abstract":"neurosymbolic" OR "Abstract":"BDI" OR "Abstract":"belief desire intention"))
+```
+
+| File | Run | Records | Types in export |
+|---|---|---:|---|
+| `ieee_plural_2020-2025.csv` | 2020-2025 | 994 | IEEE Conferences 778, IEEE Journals 202, IET Conferences 6, VDE Conferences 3, ZUP Journals 2, TUP Journals 1, FRPS Journals 1, CSEE Journals 1 |
+| `ieee_plural_2026.csv` | 2026 | 811 | IEEE Conferences 606, IEEE Journals 154, Early Access 29 (IEEE 27, CSEE 1, SGEPRI 1), Additional Conference Content 7, IET Conferences 8, VDE Conferences 4, TUP Journals 2, CSEE Journals 1 |
+
+All 1,805 records match the plural string in the abstract (`publication_type_filtering_validation/ieee_string_check.py`,
+which accepts plurals: 994/994, 811/811).
+
+### Difference per year
+
+| Year | Exported | Match the original string | Plural-only | Added after cut-off | **Plural-only on the search date** | Logged count | **%** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2020 | 70 | 62 | 8 | 0 | **8** | 62 | 12.9 |
+| 2021 | 95 | 82 | 13 | 0 | **13** | 81 | 16.0 |
+| 2022 | 101 | 87 | 14 | 0 | **14** | 86 | 16.3 |
+| 2023 | 119 | 110 | 9 | 0 | **9** | 109 | 8.3 |
+| 2024 | 168 | 153 | 15 | 0 | **15** | 151 | 9.9 |
+| 2025 | 441 | 409 | 32 | 0 | **32** | 409 | 7.8 |
+| 2026 | 811 | 735 | 76 | 13 | **63** | 619 | 10.2 |
+| **Total** | **1,805** | **1,638** | **167** | **13** | **154** | **1,517** | **10.2** |
+
+- *Match the original string*: the abstract matches the string of sections 1 and 3 without plurals (same
+  normalisation as `ieee_string_check.py`, plurals not accepted). *Plural-only* records match only through a plural
+  form. None of the 167 is in the IEEE exports of sections 1 and 3.
+- *Cut-off*: the search date of the round each year belongs to: 26-11-25 for 2020-2024 (section 1), 15-11-26 for
+  2025-2026 (section 3). Date = the earlier of "Date Added To Xplore" and "Online Date" ("Date Added" is empty for
+  Early Access records and is reset when an Early Access article is published in an issue).
+  The "Online Date" decides 3 plural-only Early Access records: *ASAD: Adaptive Software Agents for Debugging* (online 2 Nov 2026)
+  is kept; two others (online 20 Nov and 2 Dec 2026) were published after the cut-off.
+- Check of the method: records that match the original string and were in IEEE before the cut-off reproduce the
+  logged counts for 2020, 2021, 2022, 2024 and 2025 exactly. 2023: 110 vs 109, one extra record (*Anisotropic High
+  Upper Critical Field in Ultrathin MgB2 Film*, matches via "bot" / "plane" / "hybrid"; added 21 Apr 2023 but not in
+  the 26-11-25 export, reason unknown). 2026: 608 vs 619, 11 Early Access records of the 15-11-26 export are no
+  longer returned for 2026 (probably moved to a 2027 issue, not verified).
+- *Logged count*: distinct IEEE records of sections 1 and 3 by publication year (696 + 409 + 619 = 1,724, minus 207
+  records of 2025-2026 that are in both the original export and the update = 1,517).
+- Terms behind the 154 (a record can match several): "architectures" 129, "autonomous agents" 29,
+  "software agents" 6, "bots" 4, "multi-agents" 1.
+- Overlap with the current population of 15-11-26: 3 of the 154 (1 in the original population, 2 in the A update),
+  so 151 would be new to screen.
+- Not part of this round: 137 records match the original string but were added after the cut-off (133 of them 2026).
+  That is database growth since the search, not a plural effect.
